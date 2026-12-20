@@ -1,551 +1,1125 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <!-- НАЗВАНИЕ ВКЛАДКИ БРАУЗЕРА: можно поменять на своё -->
-  <title>KMK Store — Одежда и гаджеты</title>
-  <!-- Официальный скрипт Telegram Mini Apps -->
-  <script src="https://telegram.org"></script>
-  <!-- Tailwind CSS -->
-  <script src="https://tailwindcss.com"></script>
-  <style>
-    /* ЦВЕТОВАЯ ПАЛИТРА — меняй оттенки фона, карточек и кнопок здесь */
-    :root {
-      --bg: #F5F5F7;        /* Основной светло-серый фон */
-      --surface: #FFFFFF;   /* Белые карточки и виджеты */
-      --text: #111827;      /* Основной текст (глубокий графит) */
-      --muted: #6B7280;     /* Второстепенный серый текст */
-      --accent: #10B981;    /* Зелёный акцент кнопок покупки и Авито */
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
-      background: var(--bg); color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
-    }
-    .bento-card { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); }
-    .product-card { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .sheet-backdrop { transition: opacity 0.25s ease; }
-    .sheet-panel { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-  </style>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+ <title>KMK Store — Одежда и гаджеты</title>
+ <script src="https://telegram.org/js/telegram-web-app.js"></script>
+ <style>
+ :root {
+ --bg: #F5F5F7;
+ --surface: #FFFFFF;
+ --media: #F9FAFB;
+ --text: #111827;
+ --muted: #6B7280;
+ --accent: #10B981;
+ --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+ }
+ * {
+ box-sizing: border-box;
+ -webkit-tap-highlight-color: transparent;
+ }
+ html, body {
+ margin: 0;
+ padding: 0;
+ width: 100%;
+ overflow-x: hidden;
+ background: var(--bg);
+ color: var(--text);
+ font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Arial, sans-serif;
+ -webkit-font-smoothing: antialiased;
+ }
+ body { padding-bottom: 104px; }
+ button, input { font-family: inherit; }
+ button { border: 0; background: none; cursor: pointer; color: inherit; padding: 0; }
+ img { display: block; max-width: 100%; }
+ svg { display: block; flex-shrink: 0; width: 20px; height: 20px; }
+ .container {
+ width: 100%;
+ max-width: 448px;
+ margin: 0 auto;
+ padding: 12px 14px 0;
+ }
+ .header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ margin-bottom: 12px;
+ }
+ .brand {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ min-width: 0;
+ }
+ .brand-logo {
+ width: 36px;
+ height: 36px;
+ border-radius: 12px;
+ background: var(--text);
+ color: #FFFFFF;
+ font-size: 12px;
+ font-weight: 800;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .brand-text { min-width: 0; }
+ .brand-title {
+ font-size: 16px;
+ font-weight: 700;
+ line-height: 1.2;
+ color: var(--text);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .brand-sub {
+ font-size: 11px;
+ color: var(--muted);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .avito-badge {
+ flex-shrink: 0;
+ border-radius: 9999px;
+ background: var(--surface);
+ padding: 6px 12px;
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--text);
+ box-shadow: var(--shadow);
+ transition: transform 0.15s ease;
+ }
+ .avito-star { color: var(--accent); }
+ .search-wrap { margin-bottom: 12px; }
+ .search-label {
+ position: relative;
+ display: block;
+ }
+ .search-icon {
+ position: absolute;
+ left: 14px;
+ top: 50%;
+ transform: translateY(-50%);
+ width: 16px;
+ height: 16px;
+ color: var(--muted);
+ pointer-events: none;
+ }
+ .search-input {
+ width: 100%;
+ border-radius: 12px;
+ background: var(--surface);
+ padding: 10px 36px 10px 40px;
+ font-size: 14px;
+ color: var(--text);
+ border: 1px solid rgba(0, 0, 0, 0.05);
+ box-shadow: var(--shadow);
+ outline: none;
+ }
+ .search-input::placeholder { color: var(--muted); }
+ .clear-search {
+ position: absolute;
+ right: 10px;
+ top: 50%;
+ transform: translateY(-50%);
+ border-radius: 9999px;
+ padding: 4px 6px;
+ font-size: 12px;
+ color: var(--muted);
+ }
+ .categories {
+ display: flex;
+ gap: 8px;
+ overflow-x: auto;
+ margin: 0 -14px 14px;
+ padding: 2px 14px;
+ scrollbar-width: none;
+ }
+ .categories::-webkit-scrollbar { display: none; }
+ .cat-btn {
+ flex-shrink: 0;
+ border-radius: 9999px;
+ padding: 8px 14px;
+ font-size: 12px;
+ font-weight: 600;
+ background: var(--surface);
+ color: var(--text);
+ box-shadow: var(--shadow);
+ transition: transform 0.15s ease;
+ }
+ .cat-btn.active {
+ background: var(--text);
+ color: #FFFFFF;
+ }
+ .bento-card {
+ background: var(--surface);
+ border-radius: 20px;
+ box-shadow: var(--shadow);
+ }
+ .hit-card {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 12px;
+ padding: 10px;
+ margin-bottom: 14px;
+ cursor: pointer;
+ transition: transform 0.15s ease;
+ }
+ .hit-media {
+ aspect-ratio: 3 / 4;
+ overflow: hidden;
+ border-radius: 14px;
+ background: var(--media);
+ }
+ .hit-media img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ }
+ .hit-info {
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ padding: 4px 0;
+ }
+ .hit-tag {
+ display: inline-block;
+ border-radius: 9999px;
+ background: var(--text);
+ color: #FFFFFF;
+ padding: 4px 10px;
+ font-size: 10px;
+ font-weight: 700;
+ }
+ .hit-title {
+ margin: 8px 0 0;
+ font-size: 16px;
+ font-weight: 700;
+ line-height: 1.3;
+ }
+ .hit-price {
+ margin-top: 4px;
+ font-size: 18px;
+ font-weight: 800;
+ }
+ .products-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 12px;
+ }
+ .product-card {
+ background: var(--surface);
+ border-radius: 16px;
+ box-shadow: var(--shadow);
+ padding: 8px;
+ display: flex;
+ flex-direction: column;
+ cursor: pointer;
+ transition: transform 0.15s ease;
+ }
+ .product-media {
+ position: relative;
+ aspect-ratio: 3 / 4;
+ overflow: hidden;
+ border-radius: 12px;
+ background: var(--media);
+ }
+ .product-media img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ }
+ .status-pill {
+ position: absolute;
+ left: 8px;
+ top: 8px;
+ border-radius: 9999px;
+ padding: 2px 8px;
+ font-size: 10px;
+ font-weight: 600;
+ color: #FFFFFF;
+ }
+ .status-in { background: var(--accent); }
+ .status-pre { background: rgba(17, 24, 39, 0.82); }
+ .fav-btn {
+ position: absolute;
+ right: 8px;
+ top: 8px;
+ width: 28px;
+ height: 28px;
+ border-radius: 9999px;
+ background: rgba(255, 255, 255, 0.92);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 14px;
+ color: var(--muted);
+ }
+ .fav-btn.is-fav { color: var(--accent); }
+ .product-body {
+ margin-top: 8px;
+ display: flex;
+ flex-direction: column;
+ flex: 1;
+ }
+ .product-price {
+ font-size: 16px;
+ font-weight: 800;
+ }
+ .product-title {
+ margin: 4px 0 0;
+ font-size: 13px;
+ font-weight: 500;
+ line-height: 1.3;
+ display: -webkit-box;
+ -webkit-line-clamp: 2;
+ -webkit-box-orient: vertical;
+ overflow: hidden;
+ }
+ .product-sizes {
+ margin-top: auto;
+ padding-top: 6px;
+ font-size: 11px;
+ color: var(--muted);
+ }
+ .btn-primary {
+ width: 100%;
+ border-radius: 14px;
+ background: var(--accent);
+ color: #FFFFFF;
+ padding: 13px 16px;
+ font-size: 14px;
+ font-weight: 700;
+ transition: transform 0.15s ease;
+ }
+ .btn-primary.compact {
+ border-radius: 12px;
+ padding: 10px 12px;
+ font-size: 13px;
+ margin-top: 12px;
+ }
+ .btn-outline {
+ width: 100%;
+ border-radius: 14px;
+ border: 1px solid var(--text);
+ background: var(--surface);
+ color: var(--text);
+ padding: 12px 16px;
+ font-size: 14px;
+ font-weight: 600;
+ transition: transform 0.15s ease;
+ }
+ .tap:active { transform: scale(0.95); }
+ .bottom-nav-wrap {
+ position: fixed;
+ left: 0;
+ right: 0;
+ bottom: 12px;
+ z-index: 30;
+ display: flex;
+ justify-content: center;
+ padding: 0 14px;
+ pointer-events: none;
+ }
+ .bottom-nav {
+ pointer-events: auto;
+ width: 100%;
+ max-width: 448px;
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ align-items: center;
+ border-radius: 9999px;
+ border: 1px solid rgba(0, 0, 0, 0.06);
+ background: rgba(255, 255, 255, 0.88);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ padding: 6px 8px;
+ box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+ }
+ .tab-btn {
+ position: relative;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 2px;
+ border-radius: 9999px;
+ padding: 6px 2px;
+ font-size: 10px;
+ font-weight: 600;
+ color: var(--muted);
+ transition: transform 0.15s ease, background-color 0.2s ease;
+ }
+ .tab-btn.active {
+ color: var(--text);
+ background: rgba(0, 0, 0, 0.05);
+ }
+ .fav-icon-wrap {
+ position: relative;
+ display: inline-flex;
+ }
+ .fav-badge {
+ position: absolute;
+ right: -10px;
+ top: -6px;
+ min-width: 16px;
+ height: 16px;
+ line-height: 16px;
+ border-radius: 9999px;
+ background: var(--accent);
+ color: #FFFFFF;
+ font-size: 9px;
+ font-weight: 700;
+ text-align: center;
+ padding: 0 4px;
+ }
+ .modal-root {
+ position: fixed;
+ inset: 0;
+ z-index: 50;
+ }
+ .modal-backdrop {
+ position: fixed;
+ inset: 0;
+ background: rgba(0, 0, 0, 0.45);
+ transition: opacity 0.25s ease;
+ }
+ .sheet-panel {
+ position: fixed;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ margin: 0 auto;
+ width: 100%;
+ max-width: 448px;
+ height: 90vh;
+ display: flex;
+ flex-direction: column;
+ border-radius: 24px 24px 0 0;
+ background: var(--surface);
+ box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+ transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+ }
+ .sheet-head {
+ position: relative;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 12px 16px 8px;
+ }
+ .sheet-handle {
+ width: 40px;
+ height: 4px;
+ border-radius: 9999px;
+ background: rgba(0, 0, 0, 0.15);
+ }
+ .close-circle {
+ width: 32px;
+ height: 32px;
+ border-radius: 9999px;
+ background: var(--bg);
+ color: var(--text);
+ font-size: 14px;
+ font-weight: 700;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+ .sheet-close {
+ position: absolute;
+ right: 14px;
+ top: 10px;
+ }
+ .sheet-body {
+ flex: 1;
+ overflow-y: auto;
+ padding: 0 16px 24px;
+ scrollbar-width: none;
+ }
+ .sheet-body::-webkit-scrollbar { display: none; }
+ .sheet-footer {
+ border-top: 1px solid rgba(0, 0, 0, 0.06);
+ background: var(--surface);
+ padding: 12px 16px 20px;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+ .sheet-gallery {
+ position: relative;
+ aspect-ratio: 3 / 4;
+ overflow: hidden;
+ border-radius: 18px;
+ background: var(--media);
+ }
+ .sheet-gallery img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ }
+ .gallery-dots {
+ position: absolute;
+ left: 0;
+ right: 0;
+ bottom: 12px;
+ display: flex;
+ justify-content: center;
+ gap: 6px;
+ }
+ .gallery-dot {
+ height: 8px;
+ width: 8px;
+ border-radius: 9999px;
+ background: rgba(17, 24, 39, 0.3);
+ }
+ .gallery-dot.active {
+ width: 20px;
+ background: var(--text);
+ }
+ .sheet-status {
+ display: inline-block;
+ margin-top: 12px;
+ border-radius: 9999px;
+ padding: 4px 10px;
+ font-size: 11px;
+ font-weight: 600;
+ }
+ .sheet-status.in { background: rgba(16, 185, 129, 0.12); color: var(--accent); }
+ .sheet-status.pre { background: rgba(17, 24, 39, 0.1); color: var(--text); }
+ .sheet-title {
+ margin: 8px 0 0;
+ font-size: 19px;
+ font-weight: 700;
+ line-height: 1.3;
+ }
+ .sheet-price {
+ margin-top: 4px;
+ font-size: 22px;
+ font-weight: 800;
+ }
+ .size-row-head {
+ margin-top: 16px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ font-size: 13px;
+ }
+ .measure-toggle {
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--accent);
+ text-decoration: underline;
+ }
+ .size-list {
+ margin-top: 8px;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ }
+ .size-btn {
+ border-radius: 12px;
+ padding: 8px 16px;
+ font-size: 13px;
+ font-weight: 600;
+ background: var(--bg);
+ color: var(--text);
+ }
+ .size-btn.active {
+ background: var(--text);
+ color: #FFFFFF;
+ }
+ .measure-box {
+ margin-top: 12px;
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 8px;
+ border-radius: 14px;
+ background: var(--bg);
+ padding: 12px;
+ font-size: 12px;
+ }
+ .measure-label { color: var(--muted); margin-bottom: 2px; }
+ .sheet-desc {
+ margin: 16px 0 0;
+ font-size: 13px;
+ line-height: 1.5;
+ color: var(--muted);
+ }
+ .trust-box {
+ margin-top: 16px;
+ display: flex;
+ align-items: flex-start;
+ gap: 10px;
+ border-radius: 14px;
+ background: var(--bg);
+ padding: 12px;
+ font-size: 12px;
+ line-height: 1.45;
+ color: var(--text);
+ }
+ .trust-icon {
+ width: 16px;
+ height: 16px;
+ color: var(--accent);
+ margin-top: 2px;
+ }
+ .center-modal {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 16px;
+ }
+ .dialog-card {
+ position: relative;
+ z-index: 10;
+ width: 100%;
+ max-width: 384px;
+ border-radius: 20px;
+ background: var(--surface);
+ padding: 20px;
+ box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+ }
+ .dialog-head {
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 8px;
+ margin-bottom: 12px;
+ }
+ .dialog-pill {
+ display: inline-flex;
+ border-radius: 9999px;
+ background: rgba(16, 185, 129, 0.12);
+ color: var(--accent);
+ padding: 4px 10px;
+ font-size: 12px;
+ font-weight: 700;
+ }
+ .dialog-title {
+ margin: 8px 0 0;
+ font-size: 18px;
+ font-weight: 700;
+ }
+ .dialog-text {
+ margin: 0;
+ font-size: 13px;
+ line-height: 1.5;
+ color: var(--muted);
+ }
+ .dialog-actions {
+ margin-top: 16px;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+ .info-card { padding: 16px; }
+ .empty-card { padding: 24px; text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); }
+ .hidden { display: none !important; }
+ .opacity-0 { opacity: 0; }
+ .translate-y-full { transform: translateY(100%); }
+ </style>
 </head>
-<body class="overflow-x-hidden pb-28">
-  <div class="mx-auto w-full max-w-md px-3.5 pt-3">
-    <!-- ШАПКА: логотип, название магазина и бейдж доверия Авито -->
-    <header class="mb-3 flex items-center justify-between gap-2">
-      <div class="flex min-w-0 items-center gap-2.5">
-        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#111827] text-xs font-extrabold text-white">KMK</div>
-        <div class="min-w-0">
-          <div class="truncate text-[16px] font-bold leading-tight text-[#111827]">KMK Store</div>
-          <div class="truncate text-[11px] text-[#6B7280]">Одежда и гаджеты · Киров</div>
-        </div>
-      </div>
-      <button id="avitoBadgeBtn" type="button" class="shrink-0 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#111827] shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition active:scale-95">
-        <span class="text-[#10B981]">★</span> 5.0 на Авито
-      </button>
-    </header>
-
-    <!-- ПОИСК В РЕАЛЬНОМ ВРЕМЕНИ -->
-    <div id="searchWrap" class="mb-3">
-      <label class="relative block">
-        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input id="searchInput" type="search" placeholder="Поиск куртки, худи, наушников..." class="w-full rounded-[12px] bg-white py-2.5 pl-10 pr-9 text-[14px] text-[#111827] placeholder-[#6B7280] shadow-[0_4px_20px_rgba(0,0,0,0.04)] outline-none ring-1 ring-black/[0.04]" />
-        <button id="clearSearchBtn" type="button" aria-label="Очистить" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#6B7280] active:scale-95">✕</button>
-      </label>
-    </div>
-
-    <nav id="categoriesNav" class="no-scrollbar -mx-3.5 mb-3.5 flex gap-2 overflow-x-auto px-3.5 py-0.5"></nav>
-    <main id="appMain"></main>
-  </div>
-
-  <!-- НИЖНЯЯ ПЛАВАЮЩАЯ ПАНЕЛЬ НАВИГАЦИИ -->
-  <div class="pointer-events-none fixed inset-x-0 bottom-3 z-30 flex justify-center px-3.5">
-    <nav class="pointer-events-auto grid w-full max-w-md grid-cols-4 items-center rounded-full border border-black/[0.06] bg-white/85 px-2 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-md">
-      <button type="button" data-tab="home" class="tab-btn flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition active:scale-95">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
-        <span>Главная</span>
-      </button>
-      <button type="button" data-tab="catalog" class="tab-btn flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition active:scale-95">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
-        <span>Каталог</span>
-      </button>
-      <button type="button" data-tab="favorites" class="tab-btn relative flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition active:scale-95">
-        <span class="relative inline-flex">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-          <span id="favBadge" class="hidden absolute -right-2.5 -top-1.5 min-w-[16px] rounded-full bg-[#10B981] px-1 text-center text-[9px] font-bold leading-4 text-white">0</span>
-        </span>
-        <span>Избранное</span>
-      </button>
-      <button type="button" data-tab="info" class="tab-btn flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition active:scale-95">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-        <span>Инфо / Доставка</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- ШТОРКА ТОВАРА (90% высоты экрана) -->
-  <div id="productModal" class="pointer-events-none fixed inset-0 z-50 hidden">
-    <div id="productBackdrop" class="sheet-backdrop fixed inset-0 bg-black/45 opacity-0"></div>
-    <div id="productSheet" class="sheet-panel fixed inset-x-0 bottom-0 mx-auto flex h-[90vh] w-full max-w-md translate-y-full flex-col rounded-t-[24px] bg-white shadow-2xl">
-      <div class="relative flex items-center justify-center px-4 pb-2 pt-3">
-        <div class="h-1 w-10 rounded-full bg-black/15"></div>
-        <button id="closeProductBtn" type="button" class="absolute right-3.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F5F7] text-sm font-bold text-[#111827] active:scale-95">✕</button>
-      </div>
-      <div id="productSheetBody" class="no-scrollbar flex-1 overflow-y-auto px-4 pb-6"></div>
-      <div class="flex flex-col gap-2 border-t border-black/[0.06] bg-white px-4 pb-5 pt-3">
-        <button id="buyAvitoBtn" type="button" class="w-full rounded-[14px] bg-[#10B981] py-3.5 text-[14px] font-bold text-white transition active:scale-95">Заказать через Авито Доставку</button>
-        <button id="writeManagerBtn" type="button" class="w-full rounded-[14px] border border-[#111827] bg-white py-3 text-[14px] font-semibold text-[#111827] transition active:scale-95">Написать менеджеру в ТГ</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ОКНО О МАГАЗИНЕ (по клику на «★ 5.0 на Авито») -->
-  <div id="avitoModal" class="pointer-events-none fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div id="avitoBackdrop" class="fixed inset-0 bg-black/45"></div>
-    <div class="relative z-10 w-full max-w-sm rounded-[20px] bg-white p-5 shadow-2xl">
-      <div class="mb-3 flex items-start justify-between gap-2">
-        <div>
-          <div class="inline-flex rounded-full bg-[#10B981]/10 px-2.5 py-1 text-[12px] font-bold text-[#10B981]">★ 5.0 на Авито</div>
-          <h2 class="mt-2 text-[18px] font-bold text-[#111827]">KMK Store</h2>
-        </div>
-        <button id="closeAvitoBtn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F5F7] text-sm font-bold text-[#111827] active:scale-95">✕</button>
-      </div>
-      <!-- Текст гарантий: можно менять здесь -->
-      <p class="text-[13px] leading-relaxed text-[#6B7280]">Позиции «В наличии» отправляем из Кирова в день заказа. Позиции «Под заказ» привозим за 10–14 дней. Перед отправкой проверяем бирки и делаем живые фото замеров.</p>
-      <div class="mt-4 flex flex-col gap-2">
-        <button id="openAvitoProfileBtn" type="button" class="w-full rounded-[12px] bg-[#10B981] py-3 text-[13px] font-bold text-white transition active:scale-95">Открыть профиль на Авито</button>
-        <button id="openManagerFromModalBtn" type="button" class="w-full rounded-[12px] border border-[#111827] bg-white py-2.5 text-[13px] font-semibold text-[#111827] transition active:scale-95">Задать вопрос менеджеру</button>
-      </div>
-    </div>
-  </div>
-  <script>
-    /* ГЛАВНЫЕ НАСТРОЙКИ — МЕНЯЙ ТОЛЬКО ЗДЕСЬ:
-       MANAGER_USERNAME  — ник менеджера в Telegram БЕЗ @
-       AVITO_PROFILE_URL — полная ссылка на профиль Авито */
-    const MANAGER_USERNAME = 'kmk_store_manager';
-    const AVITO_PROFILE_URL = 'https://avito.ru';
-    const FAVORITES_STORAGE_KEY = 'kmk_store_favorites_v1';
-
-    /* Заглушки для фото. Когда загрузишь свои картинки в репозиторий,
-       замени вызовы makePlaceholder(...) на ['101.png', '102.png'] */
-    function makePlaceholder(label, sublabel, bgHex, accentHex) {
-      const svg =
-        '<svg xmlns="http://w3.org" width="600" height="800" viewBox="0 0 600 800">' +
-        '<rect width="600" height="800" fill="' + bgHex + '"/>' +
-        '<text x="300" y="370" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="800" fill="' + accentHex + '">' + label + '</text>' +
-        '<text x="300" y="420" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#6B7280">' + sublabel + '</text>' +
-        '</svg>';
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    /* КАТЕГОРИИ — должны точно совпадать с полем category у товаров */
-    const CATEGORIES = ['Все', 'Куртки', 'Худи и свитшоты', 'Обувь', 'Техника и гаджеты'];
-
-    /* КАТАЛОГ ТОВАРОВ:
-       status: 'in_stock' (В наличии) или 'preorder' (Под заказ)
-       isHit:  true — показать в верхнем блоке «ХИТ СЕЗОНА»
-       sizes:  размеры одежды или ['One Size'] для техники */
-    const PRODUCTS = [
-      {
-        id: 'puffer-graphite',
-        title: 'Пуховик оверсайз графит',
-        category: 'Куртки',
-        price: 4990,
-        status: 'in_stock',
-        isHit: true,
-        sizes: ['M', 'L', 'XL'],
-        measurements: {
-          M: { back: '69 см', chest: '62 см', sleeve: '63 см' },
-          L: { back: '72 см', chest: '65 см', sleeve: '65 см' },
-          XL: { back: '75 см', chest: '68 см', sleeve: '67 см' }
-        },
-        images: [
-          makePlaceholder('ПУХОВИК', 'Графит', '#F3F4F6', '#111827'),
-          makePlaceholder('ДЕТАЛИ', 'Мембрана', '#EEF2F6', '#10B981')
-        ],
-        avitoUrl: AVITO_PROFILE_URL,
-        description: 'Матовая ветрозащитная ткань, утеплитель до -20 °C, свободная посадка оверсайз.'
-      },
-      {
-        id: 'shell-jacket-black',
-        title: 'Ветровка софтшелл чёрная',
-        category: 'Куртки',
-        price: 3890,
-        status: 'in_stock',
-        isHit: false,
-        sizes: ['S', 'M', 'L'],
-        measurements: {
-          S: { back: '66 см', chest: '57 см', sleeve: '62 см' },
-          M: { back: '68 см', chest: '60 см', sleeve: '64 см' },
-          L: { back: '71 см', chest: '63 см', sleeve: '66 см' }
-        },
-        images: [makePlaceholder('СОФТШЕЛЛ', 'Чёрный', '#F3F4F6', '#111827')],
-        avitoUrl: AVITO_PROFILE_URL,
-        description: 'Лёгкий софтшелл на демисезон, регулируемый капюшон и утяжки по низу.'
-      },
-      {
-        id: 'hoodie-heavy-ash',
-        title: 'Худи тяжёлый хлопок пепел',
-        category: 'Худи и свитшоты',
-        price: 3290,
-        status: 'in_stock',
-        isHit: false,
-        sizes: ['S', 'M', 'L', 'XL'],
-        measurements: {
-          S: { back: '67 см', chest: '60 см', sleeve: '60 см' },
-          M: { back: '70 см', chest: '63 см', sleeve: '62 см' },
-          L: { back: '73 см', chest: '66 см', sleeve: '64 см' },
-          XL: { back: '75 см', chest: '69 см', sleeve: '65 см' }
-        },
-        images: [makePlaceholder('ХУДИ 460 Г', 'Пепел', '#F4F4F5', '#111827')],
-        avitoUrl: AVITO_PROFILE_URL,
-        description: 'Плотный футер 460 г/м², спущенная линия плеча, держит форму.'
-      },
-      {
-        id: 'sweatshirt-navy',
-        title: 'Свитшот базовый тёмно-синий',
-        category: 'Худи и свитшоты',
-        price: 2790,
-        status: 'preorder',
-        isHit: false,
-        sizes: ['M', 'L', 'XL'],
-        measurements: {
-          M: { back: '69 см', chest: '61 см', sleeve: '62 см' },
-          L: { back: '72 см', chest: '64 см', sleeve: '64 см' },
-          XL: { back: '74 см', chest: '67 см', sleeve: '66 см' }
-        },
-        images: [makePlaceholder('СВИТШОТ', 'Тёмно-синий', '#F1F5F9', '#111827')],
-        avitoUrl: AVITO_PROFILE_URL,
-        description: 'Хлопковый трикотаж без начёса, расслабленный крой на каждый день.'
-      },
-      {
-        id: 'sneakers-runner-grey',
-        title: 'Кроссовки беговые серый меланж',
-        category: 'Обувь',
-        price: 5490,
-        status: 'preorder',
-        isHit: false,
-        sizes: ['S', 'M', 'L', 'XL'],
-        measurements: {
-          S: { back: '25.5 см', chest: 'EU 40', sleeve: '—' },
-          M: { back: '26.5 см', chest: 'EU 41', sleeve: '—' },
-          L: { back: '27.5 см', chest: 'EU 42.5', sleeve: '—' },
-          XL: { back: '28.5 см', chest: 'EU 44', sleeve: '—' }
-        },
-        images: [makePlaceholder('КРОССОВКИ', 'Серый меланж', '#F3F4F6', '#111827')],
-        avitoUrl: AVITO_PROFILE_URL,
-        description: 'Дышащая сетка, замшевые накладки и мягкая подошва EVA.'
-      },
-      {
-        id: 'tws-anc-pro',
-        title: 'Беспроводные наушники ANC Pro',
-        category: 'Техника и гаджеты',
-        price: 2990,
-        status: 'in_stock',
-        isHit: false,
-        sizes: ['One Size'],
-        measurements: {
-          'One Size': { back: '60×45 мм', chest: 'BT 5.3', sleeve: 'До 28 ч' }
-        },
-        images: [makePlaceholder('TWS ANC', 'USB-C', '#F8FAFC', '#10B981')],
-        avitoUrl: AVITO_PROFILE_URL,
-        description: 'Активное шумоподавление, режим прозрачности и проверка перед отправкой.'
-      },
-      {
-        id: 'powerbank-magsafe-10k',
-        title: 'Повербанк магнитный 10 000 мА·ч',
-        category: 'Техника и гаджеты',
-        price: 2490,
-        status: 'in_stock',
-        isHit: false,
-        sizes: ['One Size'],
-        measurements: {
-          'One Size': { back: '104×68 мм', chest: 'PD 20 Вт', sleeve: '10 000 мА·ч' }
-        },
-        images: [makePlaceholder('10 000 мА·ч', 'Магнитный', '#F3F4F6', '#111827')],
-        avitoUrl: AVITO_PROFILE_URL,
-        description: 'Тонкий корпус софт-тач, магнитная фиксация и быстрая зарядка 20 Вт.'
-      }
-    ];
-    /* ИНИЦИАЛИЗАЦИЯ TELEGRAM MINI APP */
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    const state = {
-      activeTab: 'home',
-      activeCategory: 'Все',
-      searchQuery: '',
-      favorites: (() => {
-        try { return JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY) || '[]'); }
-        catch (e) { return []; }
-      })(),
-      selectedProductId: null,
-      selectedSize: null,
-      selectedImageIndex: 0,
-      measurementsOpen: false
-    };
-
-    const $ = (id) => document.getElementById(id);
-    const fmt = (v) => Number(v).toLocaleString('ru-RU') + ' ₽';
-    const esc = (s) => String(s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-
-    const openExt = (u) => (tg && tg.openLink ? tg.openLink(u) : window.open(u, '_blank', 'noopener'));
-    const openTg = (t) => {
-      const u = 'https://t.me' + MANAGER_USERNAME + '?text=' + encodeURIComponent(t);
-      return tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, '_blank', 'noopener');
-    };
-
-    function updateFavBadge() {
-      $('favBadge').textContent = state.favorites.length;
-      $('favBadge').classList.toggle('hidden', state.favorites.length === 0);
-    }
-
-    function renderCategories() {
-      const show = state.activeTab === 'home' || state.activeTab === 'catalog';
-      $('searchWrap').classList.toggle('hidden', state.activeTab === 'info');
-      $('categoriesNav').classList.toggle('hidden', !show);
-      if (!show) return;
-
-      $('categoriesNav').innerHTML = CATEGORIES.map((c) => {
-        const cls = state.activeCategory === c
-          ? 'bg-[#111827] text-white'
-          : 'bg-white text-[#111827] shadow-[0_4px_20px_rgba(0,0,0,0.04)]';
-        return '<button type="button" data-cat="' + esc(c) + '" class="shrink-0 rounded-full px-3.5 py-2 text-[12px] font-semibold transition active:scale-95 ' + cls + '">' + esc(c) + '</button>';
-      }).join('');
-
-      $('categoriesNav').querySelectorAll('[data-cat]').forEach((b) => {
-        b.onclick = () => {
-          state.activeCategory = b.dataset.cat;
-          renderCategories();
-          renderMain();
-        };
-      });
-    }
-
-    function renderTabs() {
-      document.querySelectorAll('.tab-btn').forEach((b) => {
-        const on = b.dataset.tab === state.activeTab;
-        b.classList.toggle('text-[#111827]', on);
-        b.classList.toggle('bg-black/5', on);
-        b.classList.toggle('text-[#6B7280]', !on);
-      });
-    }
-
-    function renderMain() {
-      if (state.activeTab === 'info') {
-        $('appMain').innerHTML =
-          '<section class="bento-card p-4">' +
-            '<div class="inline-flex rounded-full bg-[#10B981]/10 px-2.5 py-1 text-[12px] font-bold text-[#10B981]">★ 5.0 на Авито</div>' +
-            '<h2 class="mt-2.5 text-[18px] font-bold">Доставка и оплата</h2>' +
-            '<p class="mt-1.5 text-[13px] text-[#6B7280]">В наличии в Кирове / РФ — отправка в день заказа. Под заказ из Китая — 10–14 дней.</p>' +
-            '<div class="mt-4 flex flex-col gap-2">' +
-              '<button id="infoAvito" type="button" class="w-full rounded-[12px] bg-[#10B981] py-3 text-[13px] font-bold text-white active:scale-95">Профиль на Авито</button>' +
-              '<button id="infoTg" type="button" class="w-full rounded-[12px] border border-[#111827] bg-white py-2.5 text-[13px] font-semibold active:scale-95">Написать менеджеру в ТГ</button>' +
-            '</div>' +
-          '</section>';
-        $('infoAvito').onclick = () => openExt(AVITO_PROFILE_URL);
-        $('infoTg').onclick = () => openTg('Привет! Есть вопрос по заказу в KMK Store');
-        return;
-      }
-
-      const q = state.searchQuery.trim().toLowerCase();
-      const items = PRODUCTS.filter((p) =>
-        (state.activeTab !== 'favorites' || state.favorites.includes(p.id)) &&
-        (state.activeTab === 'favorites' || state.activeCategory === 'Все' || p.category === state.activeCategory) &&
-        (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
-      );
-
-      const hit = PRODUCTS.find((p) => p.isHit);
-      const bento = hit && state.activeTab === 'home' && state.activeCategory === 'Все' && !q
-        ? '<section data-open="' + esc(hit.id) + '" class="bento-card mb-3.5 grid cursor-pointer grid-cols-2 gap-3 p-2.5 transition active:scale-95">' +
-            '<div class="aspect-[3/4] overflow-hidden rounded-[14px] bg-[#F9FAFB]"><img src="' + esc(hit.images[0]) + '" class="h-full w-full object-cover" /></div>' +
-            '<div class="flex flex-col justify-between py-1">' +
-              '<div>' +
-                '<span class="inline-block rounded-full bg-[#111827] px-2.5 py-1 text-[10px] font-bold text-white">ХИТ СЕЗОНА</span>' +
-                '<h2 class="mt-2 text-[16px] font-bold leading-snug">' + esc(hit.title) + '</h2>' +
-                '<div class="mt-1 text-[18px] font-extrabold">' + fmt(hit.price) + '</div>' +
-              '</div>' +
-              '<button type="button" class="mt-3 w-full rounded-[12px] bg-[#10B981] py-2.5 text-[13px] font-bold text-white">Смотреть</button>' +
-            '</div>' +
-          '</section>'
-        : '';
-
-      if (!items.length) {
-        $('appMain').innerHTML = bento + '<div class="bento-card p-6 text-center text-[14px] font-semibold text-[#6B7280]">Ничего не найдено</div>';
-        return;
-      }
-
-      $('appMain').innerHTML = bento + '<section class="grid grid-cols-2 gap-3">' + items.map((p) => {
-        const fav = state.favorites.includes(p.id);
-        const st = p.status === 'in_stock' ? ['bg-[#10B981]', 'В наличии'] : ['bg-[#111827]/80', 'Под заказ'];
-        return '<article data-open="' + esc(p.id) + '" class="product-card flex cursor-pointer flex-col p-2 transition active:scale-95">' +
-          '<div class="relative aspect-[3/4] overflow-hidden rounded-[12px] bg-[#F9FAFB]">' +
-            '<img src="' + esc(p.images[0]) + '" class="h-full w-full object-cover" />' +
-            '<span class="absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white ' + st[0] + '">' + st[1] + '</span>' +
-            '<button type="button" data-fav="' + esc(p.id) + '" class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[13px] ' + (fav ? 'text-[#10B981]' : 'text-[#6B7280]') + '">' + (fav ? '♥' : '♡') + '</button>' +
-          '</div>' +
-          '<div class="mt-2 flex flex-1 flex-col">' +
-            '<div class="text-[16px] font-extrabold">' + fmt(p.price) + '</div>' +
-            '<h3 class="line-clamp-2 mt-1 text-[13px] font-medium">' + esc(p.title) + '</h3>' +
-            '<div class="mt-auto pt-1.5 text-[11px] text-[#6B7280]">Размеры: ' + esc(p.sizes.join(', ')) + '</div>' +
-          '</div>' +
-        '</article>';
-      }).join('') + '</section>';
-
-      $('appMain').querySelectorAll('[data-open]').forEach((el) => {
-        el.onclick = () => openSheet(el.dataset.open);
-      });
-      $('appMain').querySelectorAll('[data-fav]').forEach((b) => {
-        b.onclick = (e) => {
-          e.stopPropagation();
-          const i = state.favorites.indexOf(b.dataset.fav);
-          if (i === -1) state.favorites.push(b.dataset.fav);
-          else state.favorites.splice(i, 1);
-          try { localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(state.favorites)); } catch (err) {}
-          updateFavBadge();
-          renderMain();
-        };
-      });
-    }
-
-    function renderSheet() {
-      const p = PRODUCTS.find((x) => x.id === state.selectedProductId);
-      if (!p) return;
-      const m = p.measurements[state.selectedSize];
-      const tech = p.sizes.length === 1 && p.sizes[0] === 'One Size';
-
-      $('productSheetBody').innerHTML =
-        '<div class="relative aspect-[3/4] overflow-hidden rounded-[18px] bg-[#F9FAFB]">' +
-          '<img src="' + esc(p.images[state.selectedImageIndex]) + '" class="h-full w-full object-cover" />' +
-          (p.images.length > 1
-            ? '<div class="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">' +
-                p.images.map((_, i) => '<button type="button" data-img="' + i + '" class="h-2 rounded-full ' + (i === state.selectedImageIndex ? 'w-5 bg-[#111827]' : 'w-2 bg-[#111827]/30') + '"></button>').join('') +
-              '</div>'
-            : '') +
-        '</div>' +
-        '<div class="mt-3"><span class="rounded-full px-2.5 py-1 text-[11px] font-semibold ' + (p.status === 'in_stock' ? 'bg-[#10B981]/10 text-[#10B981]' : 'bg-[#111827]/10 text-[#111827]') + '">' + (p.status === 'in_stock' ? 'В наличии в Кирове / РФ' : 'Под заказ из Китая') + '</span></div>' +
-        '<h2 class="mt-2 text-[19px] font-bold">' + esc(p.title) + '</h2>' +
-        '<div class="mt-1 text-[22px] font-extrabold">' + fmt(p.price) + '</div>' +
-        '<div class="mt-4 flex items-center justify-between"><span class="text-[13px] font-semibold">Размер</span><button id="mBtn" type="button" class="text-[12px] font-semibold text-[#10B981] underline">Таблица замеров в см</button></div>' +
-        '<div class="mt-2 flex flex-wrap gap-2">' + p.sizes.map((s) => '<button type="button" data-sz="' + esc(s) + '" class="rounded-[12px] px-4 py-2 text-[13px] font-semibold active:scale-95 ' + (s === state.selectedSize ? 'bg-[#111827] text-white' : 'bg-[#F5F5F7]') + '">' + esc(s) + '</button>').join('') + '</div>' +
-        (state.measurementsOpen && m
-          ? '<div class="mt-3 grid grid-cols-3 gap-2 rounded-[14px] bg-[#F5F5F7] p-3 text-[12px]">' +
-              '<div><div class="text-[#6B7280]">' + (tech ? 'Габариты' : 'Спина') + '</div><b>' + esc(m.back) + '</b></div>' +
-              '<div><div class="text-[#6B7280]">' + (tech ? 'Интерфейс' : 'Грудь') + '</div><b>' + esc(m.chest) + '</b></div>' +
-              '<div><div class="text-[#6B7280]">' + (tech ? 'Заряд' : 'Рукав') + '</div><b>' + esc(m.sleeve) + '</b></div>' +
-            '</div>'
-          : '') +
-        '<p class="mt-4 text-[13px] leading-relaxed text-[#6B7280]">' + esc(p.description) + '</p>' +
-        '<div class="mt-4 flex items-start gap-2.5 rounded-[14px] bg-[#F5F5F7] p-3 text-[12px] text-[#111827]">' +
-          '<svg class="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>' +
-          '<span>Безопасная оплата и доставка через наш профиль Авито или прямая бронь в Telegram.</span>' +
-        '</div>';
-      $('productSheetBody').querySelectorAll('[data-img]').forEach((b) => {
-        b.onclick = () => {
-          state.selectedImageIndex = Number(b.dataset.img);
-          renderSheet();
-        };
-      });
-
-      $('productSheetBody').querySelectorAll('[data-sz]').forEach((b) => {
-        b.onclick = () => {
-          state.selectedSize = b.dataset.sz;
-          renderSheet();
-        };
-      });
-
-      $('mBtn').onclick = () => {
-        state.measurementsOpen = !state.measurementsOpen;
-        renderSheet();
-      };
-    }
-    function openSheet(id) {
-      const p = PRODUCTS.find((x) => x.id === id);
-      if (!p) return;
-      state.selectedProductId = id;
-      state.selectedSize = p.sizes[0];
-      state.selectedImageIndex = 0;
-      state.measurementsOpen = false;
-      renderSheet();
-      $('productModal').classList.remove('hidden', 'pointer-events-none');
-      requestAnimationFrame(() => {
-        $('productBackdrop').classList.remove('opacity-0');
-        $('productSheet').classList.remove('translate-y-full');
-      });
-    }
-
-    function closeSheet() {
-      $('productBackdrop').classList.add('opacity-0');
-      $('productSheet').classList.add('translate-y-full');
-      setTimeout(() => {
-        $('productModal').classList.add('hidden', 'pointer-events-none');
-      }, 250);
-    }
-
-    $('closeProductBtn').onclick = closeSheet;
-    $('productBackdrop').onclick = closeSheet;
-
-    $('buyAvitoBtn').onclick = () => {
-      const p = PRODUCTS.find((x) => x.id === state.selectedProductId);
-      openExt(p ? p.avitoUrl : AVITO_PROFILE_URL);
-    };
-
-    $('writeManagerBtn').onclick = () => {
-      const p = PRODUCTS.find((x) => x.id === state.selectedProductId);
-      if (p) openTg('Привет! Хочу заказать ' + p.title + ', размер ' + state.selectedSize);
-    };
-
-    $('avitoBadgeBtn').onclick = () => {
-      $('avitoModal').classList.remove('hidden', 'pointer-events-none');
-      $('avitoModal').classList.add('flex');
-    };
-
-    const closeAvito = () => {
-      $('avitoModal').classList.add('hidden', 'pointer-events-none');
-      $('avitoModal').classList.remove('flex');
-    };
-    $('closeAvitoBtn').onclick = closeAvito;
-    $('avitoBackdrop').onclick = closeAvito;
-    $('openAvitoProfileBtn').onclick = () => openExt(AVITO_PROFILE_URL);
-    $('openManagerFromModalBtn').onclick = () => openTg('Привет! Хочу уточнить наличие в KMK Store');
-    $('searchInput').oninput = (e) => {
-      state.searchQuery = e.target.value;
-      $('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
-      renderMain();
-    };
-
-    $('clearSearchBtn').onclick = () => {
-      $('searchInput').value = '';
-      state.searchQuery = '';
-      $('clearSearchBtn').classList.add('hidden');
-      renderMain();
-    };
-
-    document.querySelectorAll('.tab-btn').forEach((b) => {
-      b.onclick = () => {
-        state.activeTab = b.dataset.tab;
-        renderTabs();
-        renderCategories();
-        renderMain();
-      };
-    });
-
-    updateFavBadge();
-    renderTabs();
-    renderCategories();
-    renderMain();
-  </script>
+<body>
+ <div class="container">
+ <!-- ШАПКА: логотип, название магазина и бейдж доверия Авито -->
+ <header class="header">
+ <div class="brand">
+ <div class="brand-logo">KMK</div>
+ <div class="brand-text">
+ <div class="brand-title">KMK Store</div>
+ <div class="brand-sub">Одежда и гаджеты · Киров</div>
+ </div>
+ </div>
+ <button id="avitoBadgeBtn" type="button" class="avito-badge tap">
+ <span class="avito-star">★</span> 5.0 на Авито
+ </button>
+ </header>
+ <!-- ПОИСК В РЕАЛЬНОМ ВРЕМЕНИ -->
+ <div id="searchWrap" class="search-wrap">
+ <label class="search-label">
+ <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <circle cx="11" cy="11" r="8"></circle>
+ <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+ </svg>
+ <input id="searchInput" class="search-input" type="search" placeholder="Поиск куртки, худи, наушников..." />
+ <button id="clearSearchBtn" type="button" aria-label="Очистить" class="clear-search hidden tap">✕</button>
+ </label>
+ </div>
+ <nav id="categoriesNav" class="categories"></nav>
+ <main id="appMain"></main>
+ </div>
+ <!-- НИЖНЯЯ ПЛАВАЮЩАЯ ПАНЕЛЬ НАВИГАЦИИ -->
+ <div class="bottom-nav-wrap">
+ <nav class="bottom-nav">
+ <button type="button" data-tab="home" class="tab-btn tap">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+ <path d="M3 10.5L12 3l9 7.5"></path>
+ <path d="M5 9.5V20h14V9.5"></path>
+ </svg>
+ <span>Главная</span>
+ </button>
+ <button type="button" data-tab="catalog" class="tab-btn tap">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+ <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+ <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+ <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+ <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+ </svg>
+ <span>Каталог</span>
+ </button>
+ <button type="button" data-tab="favorites" class="tab-btn tap">
+ <span class="fav-icon-wrap">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+ <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0
+0-7.78z"></path>
+ </svg>
+ <span id="favBadge" class="fav-badge hidden">0</span>
+ </span>
+ <span>Избранное</span>
+ </button>
+ <button type="button" data-tab="info" class="tab-btn tap">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+ <circle cx="12" cy="12" r="9"></circle>
+ <line x1="12" y1="16" x2="12" y2="12"></line>
+ <line x1="12" y1="8" x2="12.01" y2="8"></line>
+ </svg>
+ <span>Инфо / Доставка</span>
+ </button>
+ </nav>
+ </div>
+ <!-- ШТОРКА ТОВАРА (90% высоты экрана) -->
+ <div id="productModal" class="modal-root hidden">
+ <div id="productBackdrop" class="modal-backdrop opacity-0"></div>
+ <div id="productSheet" class="sheet-panel translate-y-full">
+ <div class="sheet-head">
+ <div class="sheet-handle"></div>
+ <button id="closeProductBtn" type="button" class="close-circle sheet-close tap">✕</button>
+ </div>
+ <div id="productSheetBody" class="sheet-body"></div>
+ <div class="sheet-footer">
+ <button id="buyAvitoBtn" type="button" class="btn-primary tap">Заказать через Авито Доставку</button>
+ <button id="writeManagerBtn" type="button" class="btn-outline tap">Написать менеджеру в ТГ</button>
+ </div>
+ </div>
+ </div>
+ <!-- ОКНО О МАГАЗИНЕ (по клику на «★ 5.0 на Авито») -->
+ <div id="avitoModal" class="modal-root center-modal hidden">
+ <div id="avitoBackdrop" class="modal-backdrop"></div>
+ <div class="dialog-card">
+ <div class="dialog-head">
+ <div>
+ <div class="dialog-pill">★ 5.0 на Авито</div>
+ <h2 class="dialog-title">KMK Store</h2>
+ </div>
+ <button id="closeAvitoBtn" type="button" class="close-circle tap">✕</button>
+ </div>
+ <p class="dialog-text">Позиции «В наличии» отправляем из Кирова в день заказа. Позиции «Под заказ» привозим за 10–14 дней. Перед
+отправкой проверяем бирки и делаем живые фото замеров.</p>
+ <div class="dialog-actions">
+ <button id="openAvitoProfileBtn" type="button" class="btn-primary tap">Открыть профиль на Авито</button>
+ <button id="openManagerFromModalBtn" type="button" class="btn-outline tap">Задать вопрос менеджеру</button>
+ </div>
+ </div>
+ </div>
+ <script>
+ /* ГЛАВНЫЕ НАСТРОЙКИ — МЕНЯЙ ТОЛЬКО ЗДЕСЬ:
+ MANAGER_USERNAME — ник менеджера в Telegram БЕЗ @
+ AVITO_PROFILE_URL — полная ссылка на профиль Авито */
+ const MANAGER_USERNAME = 'kmk_store_manager';
+ const AVITO_PROFILE_URL = 'https://www.avito.ru';
+ const FAVORITES_STORAGE_KEY = 'kmk_store_favorites_v1';
+ /* Заглушки для фото. Когда загрузишь свои картинки в репозиторий,
+ замени вызовы makePlaceholder(...) на ['101.png', '102.png'] */
+ function makePlaceholder(label, sublabel, bgHex, accentHex) {
+ const svg =
+ '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
+ '<rect width="600" height="800" fill="' + bgHex + '"/>' +
+ '<text x="300" y="370" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="800" fill="' + accentHex + '">'
++ label + '</text>' +
+ '<text x="300" y="420" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#6B7280">' + sublabel + '</text>' +
+ '</svg>';
+ return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+ }
+ /* КАТЕГОРИИ — должны точно совпадать с полем category у товаров */
+ const CATEGORIES = ['Все', 'Куртки', 'Худи и свитшоты', 'Обувь', 'Техника и гаджеты'];
+ /* КАТАЛОГ ТОВАРОВ:
+ status: 'in_stock' (В наличии) или 'preorder' (Под заказ)
+ isHit: true — показать в верхнем блоке «ХИТ СЕЗОНА»
+ sizes: размеры одежды или ['One Size'] для техники */
+ const PRODUCTS = [
+ {
+ id: 'puffer-graphite',
+ title: 'Пуховик оверсайз графит',
+ category: 'Куртки',
+ price: 4990,
+ status: 'in_stock',
+ isHit: true,
+ sizes: ['M', 'L', 'XL'],
+ measurements: {
+ M: { back: '69 см', chest: '62 см', sleeve: '63 см' },
+ L: { back: '72 см', chest: '65 см', sleeve: '65 см' },
+ XL: { back: '75 см', chest: '68 см', sleeve: '67 см' }
+ },
+ images: [
+ makePlaceholder('ПУХОВИК', 'Графит', '#F3F4F6', '#111827'),
+ makePlaceholder('ДЕТАЛИ', 'Мембрана', '#EEF2F6', '#10B981')
+ ],
+ avitoUrl: AVITO_PROFILE_URL,
+ description: 'Матовая ветрозащитная ткань, утеплитель до -20 °C, свободная посадка оверсайз.'
+ },
+ {
+ id: 'shell-jacket-black',
+ title: 'Ветровка софтшелл чёрная',
+ category: 'Куртки',
+ price: 3890,
+ status: 'in_stock',
+ isHit: false,
+ sizes: ['S', 'M', 'L'],
+ measurements: {
+ S: { back: '66 см', chest: '57 см', sleeve: '62 см' },
+ M: { back: '68 см', chest: '60 см', sleeve: '64 см' },
+ L: { back: '71 см', chest: '63 см', sleeve: '66 см' }
+ },
+ images: [makePlaceholder('СОФТШЕЛЛ', 'Чёрный', '#F3F4F6', '#111827')],
+ avitoUrl: AVITO_PROFILE_URL,
+ description: 'Лёгкий софтшелл на демисезон, регулируемый капюшон и утяжки по низу.'
+ },
+ {
+ id: 'hoodie-heavy-ash',
+ title: 'Худи тяжёлый хлопок пепел',
+ category: 'Худи и свитшоты',
+ price: 3290,
+ status: 'in_stock',
+ isHit: false,
+ sizes: ['S', 'M', 'L', 'XL'],
+ measurements: {
+ S: { back: '67 см', chest: '60 см', sleeve: '60 см' },
+ M: { back: '70 см', chest: '63 см', sleeve: '62 см' },
+ L: { back: '73 см', chest: '66 см', sleeve: '64 см' },
+ XL: { back: '75 см', chest: '69 см', sleeve: '65 см' }
+ },
+ images: [makePlaceholder('ХУДИ 460 Г', 'Пепел', '#F4F4F5', '#111827')],
+ avitoUrl: AVITO_PROFILE_URL,
+ description: 'Плотный футер 460 г/м², спущенная линия плеча, держит форму.'
+ },
+ {
+ id: 'sweatshirt-navy',
+ title: 'Свитшот базовый тёмно-синий',
+ category: 'Худи и свитшоты',
+ price: 2790,
+ status: 'preorder',
+ isHit: false,
+ sizes: ['M', 'L', 'XL'],
+ measurements: {
+ M: { back: '69 см', chest: '61 см', sleeve: '62 см' },
+ L: { back: '72 см', chest: '64 см', sleeve: '64 см' },
+ XL: { back: '74 см', chest: '67 см', sleeve: '66 см' }
+ },
+ images: [makePlaceholder('СВИТШОТ', 'Тёмно-синий', '#F1F5F9', '#111827')],
+ avitoUrl: AVITO_PROFILE_URL,
+ description: 'Хлопковый трикотаж без начёса, расслабленный крой на каждый день.'
+ },
+ {
+ id: 'sneakers-runner-grey',
+ title: 'Кроссовки беговые серый меланж',
+ category: 'Обувь',
+ price: 5490,
+ status: 'preorder',
+ isHit: false,
+ sizes: ['S', 'M', 'L', 'XL'],
+ measurements: {
+ S: { back: '25.5 см', chest: 'EU 40', sleeve: '—' },
+ M: { back: '26.5 см', chest: 'EU 41', sleeve: '—' },
+ L: { back: '27.5 см', chest: 'EU 42.5', sleeve: '—' },
+ XL: { back: '28.5 см', chest: 'EU 44', sleeve: '—' }
+ },
+ images: [makePlaceholder('КРОССОВКИ', 'Серый меланж', '#F3F4F6', '#111827')],
+ avitoUrl: AVITO_PROFILE_URL,
+ description: 'Дышащая сетка, замшевые накладки и мягкая подошва EVA.'
+ },
+ {
+ id: 'tws-anc-pro',
+ title: 'Беспроводные наушники ANC Pro',
+ category: 'Техника и гаджеты',
+ price: 2990,
+ status: 'in_stock',
+ isHit: false,
+ sizes: ['One Size'],
+ measurements: {
+ 'One Size': { back: '60×45 мм', chest: 'BT 5.3', sleeve: 'До 28 ч' }
+ },
+ images: [makePlaceholder('TWS ANC', 'USB-C', '#F8FAFC', '#10B981')],
+ avitoUrl: AVITO_PROFILE_URL,
+ description: 'Активное шумоподавление, режим прозрачности и проверка перед отправкой.'
+ },
+ {
+ id: 'powerbank-magsafe-10k',
+ title: 'Повербанк магнитный 10 000 мА·ч',
+ category: 'Техника и гаджеты',
+ price: 2490,
+ status: 'in_stock',
+ isHit: false,
+ sizes: ['One Size'],
+ measurements: {
+ 'One Size': { back: '104×68 мм', chest: 'PD 20 Вт', sleeve: '10 000 мА·ч' }
+ },
+ images: [makePlaceholder('10 000 мА·ч', 'Магнитный', '#F3F4F6', '#111827')],
+ avitoUrl: AVITO_PROFILE_URL,
+ description: 'Тонкий корпус софт-тач, магнитная фиксация и быстрая зарядка 20 Вт.'
+ }
+ ];
+ /* ИНИЦИАЛИЗАЦИЯ TELEGRAM MINI APP */
+ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+ if (tg) {
+ tg.ready();
+ tg.expand();
+ }
+ const state = {
+ activeTab: 'home',
+ activeCategory: 'Все',
+ searchQuery: '',
+ favorites: (() => {
+ try { return JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY) || '[]'); }
+ catch (e) { return []; }
+ })(),
+ selectedProductId: null,
+ selectedSize: null,
+ selectedImageIndex: 0,
+ measurementsOpen: false
+ };
+ const $ = (id) => document.getElementById(id);
+ const fmt = (v) => Number(v).toLocaleString('ru-RU') + ' ₽';
+ const esc = (s) => String(s)
+ .replace(/&/g, '&amp;')
+ .replace(/</g, '&lt;')
+ .replace(/>/g, '&gt;')
+ .replace(/"/g, '&quot;');
+ const openExt = (u) => (tg && tg.openLink ? tg.openLink(u) : window.open(u, '_blank', 'noopener'));
+ const openTg = (t) => {
+ const u = 'https://t.me/' + MANAGER_USERNAME + '?text=' + encodeURIComponent(t);
+ return tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, '_blank', 'noopener');
+ };
+ function updateFavBadge() {
+ $('favBadge').textContent = state.favorites.length;
+ $('favBadge').classList.toggle('hidden', state.favorites.length === 0);
+ }
+ function renderCategories() {
+ const show = state.activeTab === 'home' || state.activeTab === 'catalog';
+ $('searchWrap').classList.toggle('hidden', state.activeTab === 'info');
+ $('categoriesNav').classList.toggle('hidden', !show);
+ if (!show) return;
+ $('categoriesNav').innerHTML = CATEGORIES.map((c) => {
+ const cls = state.activeCategory === c ? 'cat-btn active tap' : 'cat-btn tap';
+ return '<button type="button" data-cat="' + esc(c) + '" class="' + cls + '">' + esc(c) + '</button>';
+ }).join('');
+ $('categoriesNav').querySelectorAll('[data-cat]').forEach((b) => {
+ b.onclick = () => {
+ state.activeCategory = b.dataset.cat;
+ renderCategories();
+ renderMain();
+ };
+ });
+ }
+ function renderTabs() {
+ document.querySelectorAll('.tab-btn').forEach((b) => {
+ b.classList.toggle('active', b.dataset.tab === state.activeTab);
+ });
+ }
+ function renderMain() {
+ if (state.activeTab === 'info') {
+ $('appMain').innerHTML =
+ '<section class="bento-card info-card">' +
+ '<div class="dialog-pill">★ 5.0 на Авито</div>' +
+ '<h2 class="dialog-title">Доставка и оплата</h2>' +
+ '<p class="dialog-text" style="margin-top:6px;">В наличии в Кирове / РФ — отправка в день заказа. Под заказ из Китая — 10–14
+дней.</p>' +
+ '<div class="dialog-actions">' +
+ '<button id="infoAvito" type="button" class="btn-primary tap">Профиль на Авито</button>' +
+ '<button id="infoTg" type="button" class="btn-outline tap">Написать менеджеру в ТГ</button>' +
+ '</div>' +
+ '</section>';
+ $('infoAvito').onclick = () => openExt(AVITO_PROFILE_URL);
+ $('infoTg').onclick = () => openTg('Привет! Есть вопрос по заказу в KMK Store');
+ return;
+ }
+ const q = state.searchQuery.trim().toLowerCase();
+ const items = PRODUCTS.filter((p) =>
+ (state.activeTab !== 'favorites' || state.favorites.includes(p.id)) &&
+ (state.activeTab === 'favorites' || state.activeCategory === 'Все' || p.category === state.activeCategory) &&
+ (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+ );
+ const hit = PRODUCTS.find((p) => p.isHit);
+ const bento = hit && state.activeTab === 'home' && state.activeCategory === 'Все' && !q
+ ? '<section data-open="' + esc(hit.id) + '" class="bento-card hit-card tap">' +
+ '<div class="hit-media"><img src="' + esc(hit.images[0]) + '" alt="' + esc(hit.title) + '" /></div>' +
+ '<div class="hit-info">' +
+ '<div>' +
+ '<span class="hit-tag">ХИТ СЕЗОНА</span>' +
+ '<h2 class="hit-title">' + esc(hit.title) + '</h2>' +
+ '<div class="hit-price">' + fmt(hit.price) + '</div>' +
+ '</div>' +
+ '<button type="button" class="btn-primary compact">Смотреть</button>' +
+ '</div>' +
+ '</section>'
+ : '';
+ if (!items.length) {
+ $('appMain').innerHTML = bento + '<div class="bento-card empty-card">Ничего не найдено</div>';
+ return;
+ }
+ $('appMain').innerHTML = bento + '<section class="products-grid">' + items.map((p) => {
+ const fav = state.favorites.includes(p.id);
+ const stClass = p.status === 'in_stock' ? 'status-pill status-in' : 'status-pill status-pre';
+ const stText = p.status === 'in_stock' ? 'В наличии' : 'Под заказ';
+ return '<article data-open="' + esc(p.id) + '" class="product-card tap">' +
+ '<div class="product-media">' +
+ '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.title) + '" />' +
+ '<span class="' + stClass + '">' + stText + '</span>' +
+ '<button type="button" data-fav="' + esc(p.id) + '" class="fav-btn' + (fav ? ' is-fav' : '') + '">' + (fav ? '♥' : '♡') +
+'</button>' +
+ '</div>' +
+ '<div class="product-body">' +
+ '<div class="product-price">' + fmt(p.price) + '</div>' +
+ '<h3 class="product-title">' + esc(p.title) + '</h3>' +
+ '<div class="product-sizes">Размеры: ' + esc(p.sizes.join(', ')) + '</div>' +
+ '</div>' +
+ '</article>';
+ }).join('') + '</section>';
+ $('appMain').querySelectorAll('[data-open]').forEach((el) => {
+ el.onclick = () => openSheet(el.dataset.open);
+ });
+ $('appMain').querySelectorAll('[data-fav]').forEach((b) => {
+ b.onclick = (e) => {
+ e.stopPropagation();
+ const i = state.favorites.indexOf(b.dataset.fav);
+ if (i === -1) state.favorites.push(b.dataset.fav);
+ else state.favorites.splice(i, 1);
+ try { localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(state.favorites)); } catch (err) {}
+ updateFavBadge();
+ renderMain();
+ };
+ });
+ }
+ function renderSheet() {
+ const p = PRODUCTS.find((x) => x.id === state.selectedProductId);
+ if (!p) return;
+ const m = p.measurements[state.selectedSize];
+ const tech = p.sizes.length === 1 && p.sizes[0] === 'One Size';
+ $('productSheetBody').innerHTML =
+ '<div class="sheet-gallery">' +
+ '<img src="' + esc(p.images[state.selectedImageIndex]) + '" alt="' + esc(p.title) + '" />' +
+ (p.images.length > 1
+ ? '<div class="gallery-dots">' +
+ p.images.map((_, i) => '<button type="button" data-img="' + i + '" class="gallery-dot' + (i ===
+state.selectedImageIndex ? ' active' : '') + '"></button>').join('') +
+ '</div>'
+ : '') +
+ '</div>' +
+ '<div><span class="sheet-status ' + (p.status === 'in_stock' ? 'in' : 'pre') + '">' + (p.status === 'in_stock' ? 'В наличии в
+Кирове / РФ' : 'Под заказ из Китая') + '</span></div>' +
+ '<h2 class="sheet-title">' + esc(p.title) + '</h2>' +
+ '<div class="sheet-price">' + fmt(p.price) + '</div>' +
+ '<div class="size-row-head"><strong>Размер</strong><button id="mBtn" type="button" class="measure-toggle">Таблица замеров в см</
+button></div>' +
+ '<div class="size-list">' + p.sizes.map((s) => '<button type="button" data-sz="' + esc(s) + '" class="size-btn tap' + (s ===
+state.selectedSize ? ' active' : '') + '">' + esc(s) + '</button>').join('') + '</div>' +
+ (state.measurementsOpen && m
+ ? '<div class="measure-box">' +
+ '<div><div class="measure-label">' + (tech ? 'Габариты' : 'Спина') + '</div><b>' + esc(m.back) + '</b></div>' +
+ '<div><div class="measure-label">' + (tech ? 'Интерфейс' : 'Грудь') + '</div><b>' + esc(m.chest) + '</b></div>' +
+ '<div><div class="measure-label">' + (tech ? 'Заряд' : 'Рукав') + '</div><b>' + esc(m.sleeve) + '</b></div>' +
+ '</div>'
+ : '') +
+ '<p class="sheet-desc">' + esc(p.description) + '</p>' +
+ '<div class="trust-box">' +
+ '<svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4
+8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>' +
+ '<span>Безопасная оплата и доставка через наш профиль Авито или прямая бронь в Telegram.</span>' +
+ '</div>';
+ $('productSheetBody').querySelectorAll('[data-img]').forEach((b) => {
+ b.onclick = () => {
+ state.selectedImageIndex = Number(b.dataset.img);
+ renderSheet();
+ };
+ });
+ $('productSheetBody').querySelectorAll('[data-sz]').forEach((b) => {
+ b.onclick = () => {
+ state.selectedSize = b.dataset.sz;
+ renderSheet();
+ };
+ });
+ $('mBtn').onclick = () => {
+ state.measurementsOpen = !state.measurementsOpen;
+ renderSheet();
+ };
+ }
+ function openSheet(id) {
+ const p = PRODUCTS.find((x) => x.id === id);
+ if (!p) return;
+ state.selectedProductId = id;
+ state.selectedSize = p.sizes[0];
+ state.selectedImageIndex = 0;
+ state.measurementsOpen = false;
+ renderSheet();
+ $('productModal').classList.remove('hidden');
+ requestAnimationFrame(() => {
+ $('productBackdrop').classList.remove('opacity-0');
+ $('productSheet').classList.remove('translate-y-full');
+ });
+ }
+ function closeSheet() {
+ $('productBackdrop').classList.add('opacity-0');
+ $('productSheet').classList.add('translate-y-full');
+ setTimeout(() => {
+ $('productModal').classList.add('hidden');
+ }, 250);
+ }
+ $('closeProductBtn').onclick = closeSheet;
+ $('productBackdrop').onclick = closeSheet;
+ $('buyAvitoBtn').onclick = () => {
+ const p = PRODUCTS.find((x) => x.id === state.selectedProductId);
+ openExt(p ? p.avitoUrl : AVITO_PROFILE_URL);
+ };
+ $('writeManagerBtn').onclick = () => {
+ const p = PRODUCTS.find((x) => x.id === state.selectedProductId);
+ if (p) openTg('Привет! Хочу заказать ' + p.title + ', размер ' + state.selectedSize);
+ };
+ $('avitoBadgeBtn').onclick = () => {
+ $('avitoModal').classList.remove('hidden');
+ };
+ const closeAvito = () => {
+ $('avitoModal').classList.add('hidden');
+ };
+ $('closeAvitoBtn').onclick = closeAvito;
+ $('avitoBackdrop').onclick = closeAvito;
+ $('openAvitoProfileBtn').onclick = () => openExt(AVITO_PROFILE_URL);
+ $('openManagerFromModalBtn').onclick = () => openTg('Привет! Хочу уточнить наличие в KMK Store');
+ $('searchInput').oninput = (e) => {
+ state.searchQuery = e.target.value;
+ $('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+ renderMain();
+ };
+ $('clearSearchBtn').onclick = () => {
+ $('searchInput').value = '';
+ state.searchQuery = '';
+ $('clearSearchBtn').classList.add('hidden');
+ renderMain();
+ };
+ document.querySelectorAll('.tab-btn').forEach((b) => {
+ b.onclick = () => {
+ state.activeTab = b.dataset.tab;
+ renderTabs();
+ renderCategories();
+ renderMain();
+ };
+ });
+ updateFavBadge();
+ renderTabs();
+ renderCategories();
+ renderMain();
+ </script>
 </body>
 </html>
