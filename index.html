@@ -1,9 +1,10 @@
+При вставке в GitHub уберите префиксы номеров строк (или копируйте из блока без номеров ниже).
 <!DOCTYPE html>
 <html lang="ru">
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- <title>KMK Store — Одежда и гаджеты</title>
+ <title>KMK Store — Одежда и техника</title>
  <script src="https://telegram.org/js/telegram-web-app.js"></script>
  <style>
  :root {
@@ -129,6 +130,9 @@
  padding: 10px;
  margin-bottom: 12px;
  cursor: pointer;
+ background: linear-gradient(145deg, #FFFFFF 0%, #F0FDF4 100%);
+ border: 1.5px solid rgba(16, 185, 129, 0.48);
+ box-shadow: 0 8px 26px rgba(16, 185, 129, 0.14), 0 0 0 3px #FFFFFF;
  }
  .hit-img {
  aspect-ratio: 3 / 4;
@@ -167,6 +171,12 @@
  display: flex;
  flex-direction: column;
  cursor: pointer;
+ border: 1px solid rgba(17, 24, 39, 0.04);
+ }
+ .item.featured {
+ background: linear-gradient(180deg, #FFFFFF 0%, #F2FBF7 100%);
+ border: 1.5px solid rgba(16, 185, 129, 0.55);
+ box-shadow: 0 0 0 2px #FFFFFF, 0 8px 24px rgba(16, 185, 129, 0.16);
  }
  .item-media {
  position: relative;
@@ -188,6 +198,18 @@
  background: var(--accent);
  }
  .st.pre { background: rgba(17, 24, 39, 0.84); }
+ .avito-chip {
+ position: absolute;
+ left: 7px;
+ bottom: 7px;
+ font-size: 9.5px;
+ font-weight: 700;
+ color: var(--text);
+ background: rgba(255, 255, 255, 0.94);
+ border: 1px solid rgba(16, 185, 129, 0.35);
+ padding: 2px 7px;
+ border-radius: 999px;
+ }
  .fav {
  position: absolute;
  right: 7px;
@@ -365,6 +387,27 @@
  margin-top: 10px;
  font-size: 12px;
  }
+ .reviews-block {
+ margin-top: 16px;
+ padding-top: 12px;
+ border-top: 1px solid rgba(0, 0, 0, 0.06);
+ }
+ .reviews-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+ .review-item {
+ background: var(--bg);
+ border-radius: 12px;
+ padding: 10px 12px;
+ margin-bottom: 8px;
+ font-size: 12px;
+ line-height: 1.4;
+ }
+ .review-head {
+ display: flex;
+ justify-content: space-between;
+ margin-bottom: 4px;
+ font-weight: 600;
+ }
+ .review-rate { color: var(--accent); font-size: 11px; }
  .dialog {
  width: 100%;
  max-width: 380px;
@@ -382,7 +425,7 @@
  <div class="logo">KMK</div>
  <div>
  <div class="brand-name">KMK Store</div>
- <div class="brand-sub">Одежда и гаджеты · Киров</div>
+ <div class="brand-sub">Одежда и техника · Киров</div>
  </div>
  </div>
  <button id="avitoBtn" type="button" class="avito-pill"><span>★</span> 5.0 на Авито</button>
@@ -392,7 +435,7 @@
  <circle cx="11" cy="11" r="8"></circle>
  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
  </svg>
- <input id="searchInput" class="search-input" type="search" placeholder="Поиск куртки, худи, наушников..." />
+ <input id="searchInput" class="search-input" type="search" placeholder="Поиск футболки, куртки, штанов, техники..." />
  <button id="clearBtn" type="button" class="search-clear hidden">✕</button>
  </div>
  <nav id="catsNav" class="cats"></nav>
@@ -401,26 +444,17 @@
  <div class="nav-wrap">
  <nav class="nav">
  <button type="button" data-tab="home" class="tab active">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"></path><path
-d="M5 9.5V20h14V9.5"></path></svg>
- <span>Главная</span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></ <span>Главная</span>
  </button>
  <button type="button" data-tab="catalog" class="tab">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7"
-rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></
-rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
- <span>Каталог</span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="1 <span>Каталог</span>
  </button>
  <button type="button" data-tab="favorites" class="tab">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12
-5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path></svg>
- <span id="favNum" class="badge-num hidden">0</span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5  <span id="favNum" class="badge-num hidden">0</span>
  <span>Избранное</span>
  </button>
  <button type="button" data-tab="info" class="tab">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"></circle><line
-x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
- <span>Инфо</span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="16" x2=" <span>Инфо</span>
  </button>
  </nav>
  </div>
@@ -443,9 +477,7 @@ x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></
  <div style="font-size:12px;font-weight:700;color:#10B981;">★ 5.0 на Авито</div>
  <h2 style="margin:6px 0 8px;font-size:18px;">KMK Store</h2>
  <p style="margin:0 0 14px;font-size:13px;line-height:1.45;color:#6B7280;">
- Позиции «В наличии» отправляем из Кирова в день заказа. Позиции «Под заказ» привозим за 10–14 дней. Перед отправкой
-проверяем бирки и делаем живые фото замеров.
- </p>
+ Позиции в наличии отправляем из Кирова в день заказа. Оптовые партии отправляем по России и СНГ. Доступна Авито Доставка с проверкой при получе </p>
  <div style="display:flex;flex-direction:column;gap:8px;">
  <button id="openAvito" type="button" class="btn-green">Открыть профиль на Авито</button>
  <button id="openTgInfo" type="button" class="btn-dark">Задать вопрос менеджеру</button>
@@ -453,122 +485,222 @@ x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></
  </div>
  </div>
  <script>
- // НАСТРОЙКИ: поменяй ник менеджера (без @) и ссылку на профиль Авито
+ // Ник менеджера в Telegram без символа @
  const MANAGER = "MaXiLaRd";
+ // Ссылка на твой профиль или объявление Авито
  const AVITO_URL = "https://www.avito.ru";
- const FAV_KEY = "kmk_favs_v1";
- // Заглушки фото (замени на ['101.png', '102.png'], когда загрузишь картинки)
- function pic(title, sub, bg, fg) {
+ const FAV_KEY = "kmk_favs_v4";
+ // Заглушка, которая автоматически подставится, если файл фото ещё не залит на GitHub
+ function fallbackPic(name) {
  const svg =
- '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
- '<rect width="600" height="800" fill="' + bg + '"/>' +
- '<text x="300" y="370" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="800" fill="' + fg + '">' +
-title + '</text>' +
- '<text x="300" y="420" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#6B7280">' + sub + '</text>' +
- '</svg>';
+ "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 600 800'>" +
+ "<rect width='600' height='800' fill='#F3F4F6'/>" +
+ "<text x='300' y='380' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='700' fill='#111827'>KMK STORE</text>" +
+ "<text x='300' y='425' text-anchor='middle' font-family='sans-serif' font-size='20' fill='#6B7280'>" + name + "</text>" +
+ "</svg>";
  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
  }
- const CATS = ["Все", "Куртки", "Худи и свитшоты", "Обувь", "Техника и гаджеты"];
+ // Все категории витрины (поле cat у товара должно точно совпадать с названием из этого списка)
+ const CATS = ["Все", "Футболки", "Куртки", "Штаны", "Худи и свитшоты", "Обувь", "Техника"];
  const PRODUCTS = [
  {
- id: "p1",
- title: "Пуховик оверсайз графит",
- cat: "Куртки",
- price: 4990,
+ // Уникальный код товара (латиница без пробелов)
+ id: "lv-tee",
+ // Название на карточке
+ title: "Футболка Louis Vuitton",
+ // Категория из списка CATS
+ cat: "Футболки",
+ // Цена числом без пробелов
+ price: 2490,
+ // Подпись рядом с ценой (например "опт за шт" или пустая строка "")
+ priceNote: "",
+ // Статус: "in" (В наличии) или "pre" (Только опт / Под заказ)
  status: "in",
+ // Короткая плашка на фото
+ dealTag: "Авито Доставка",
+ // true — показать в верхнем выделенном блоке на главной
  hit: true,
- sizes: ["M", "L", "XL"],
- m: {
- M: ["69 см", "62 см", "63 см"],
- L: ["72 см", "65 см", "65 см"],
- XL: ["75 см", "68 см", "67 см"]
- },
- imgs: [
- pic("ПУХОВИК", "Графит", "#F3F4F6", "#111827"),
- pic("ДЕТАЛИ", "Мембрана", "#EEF2F6", "#10B981")
- ],
- desc: "Матовая ветрозащитная ткань, утеплитель до -20 °C, свободная посадка оверсайз."
- },
- {
- id: "p2",
- title: "Ветровка софтшелл чёрная",
- cat: "Куртки",
- price: 3890,
- status: "in",
- hit: false,
+ // true — мягкая бело-изумрудная подсветка карточки в сетке
+ featured: true,
+ // Доступные размеры
  sizes: ["S", "M", "L"],
+ // Замеры в см: [длина по спине, ширина груди, рукав]
  m: {
- S: ["66 см", "57 см", "62 см"],
- M: ["68 см", "60 см", "64 см"],
- L: ["71 см", "63 см", "66 см"]
+ S: ["68 см", "53 см", "22 см"],
+ M: ["71 см", "56 см", "23 см"],
+ L: ["74 см", "59 см", "24 см"]
  },
- imgs: [pic("СОФТШЕЛЛ", "Чёрный", "#F3F4F6", "#111827")],
- desc: "Лёгкий софтшелл на демисезон, регулируемый капюшон и утяжки по низу."
+ // Имена файлов фото в корне репозитория GitHub (если залиты в .png, замени .jpg на .png)
+ imgs: [
+ "0o.jpg",
+ "1o.jpg",
+ "2o.jpg"
+ ],
+ // Описание без смайликов
+ desc: "Плотный мягкий хлопок, ровный крой и аккуратная фирменная графика. Комфортно садится по фигуре и подходит для повседневных образов.",
+ // Отзывы покупателей внутри карточки
+ reviews: [
+ { name: "Илья", rate: "5.0", text: "ткань плотная не просвечивает после стирки принт на месте" },
+ { name: "Даниил К.", rate: "5.0", text: "брал м на рост 178 села свободно как надо" }
+ ]
  },
  {
- id: "p3",
- title: "Худи тяжёлый хлопок пепел",
- cat: "Худи и свитшоты",
- price: 3290,
+ // Уникальный код товара
+ id: "alpha-bomber",
+ // Название на карточке
+ title: "Бомбер Alpha Industries",
+ // Категория из списка CATS
+ cat: "Куртки",
+ // Цена числом
+ price: 5990,
+ // Подпись рядом с ценой
+ priceNote: "",
+ // Статус наличия
  status: "in",
+ // Короткая плашка на фото
+ dealTag: "Авито Доставка",
+ // Не дублировать в верхнем блоке
  hit: false,
- sizes: ["S", "M", "L", "XL"],
+ // Обычная рамка карточки
+ featured: false,
+ // Доступные размеры
+ sizes: ["XL"],
+ // Замеры в см: [длина по спине, ширина груди, рукав]
  m: {
- S: ["67 см", "60 см", "60 см"],
- M: ["70 см", "63 см", "62 см"],
- L: ["73 см", "66 см", "64 см"],
- XL: ["75 см", "69 см", "65 см"]
+ XL: ["70 см", "65 см", "67 см"]
  },
- imgs: [pic("ХУДИ 460 Г", "Пепел", "#F4F4F5", "#111827")],
- desc: "Плотный футер 460 г/м², спущенная линия плеча, держит форму."
+ // Имена файлов фото куртки в корне репозитория (если залиты в .png, замени .jpg на .png)
+ imgs: [
+ "0q.jpg",
+ "1q.jpg"
+ ],
+ // Описание без смайликов
+ desc: "Классический милитари-бомбер в глубоком тёмно-синем цвете. Удобная посадка, плотный верх и узнаваемый силуэт на каждый день.",
+ // Отзывы покупателей
+ reviews: [
+ { name: "Сергей", rate: "5.0", text: "цвет вживую темный красивый молния ходит мягко нитки не торчат" },
+ { name: "Артём", rate: "5.0", text: "xl на плечи 52 сел отлично под худи место еще есть" }
+ ]
  },
  {
- id: "p4",
- title: "Свитшот базовый тёмно-синий",
- cat: "Худи и свитшоты",
- price: 2790,
+ // Уникальный код белых штанов
+ id: "chrome-pants-white",
+ // Название на карточке
+ title: "Штаны Chrome Hearts (белые)",
+ // Категория из списка CATS
+ cat: "Штаны",
+ // Оптовая цена за штуку
+ price: 1800,
+ // Подпись рядом с ценой
+ priceNote: "опт за шт",
+ // Статус: только оптом
  status: "pre",
+ // Короткая плашка на фото
+ dealTag: "Авито / Опт",
+ // Не выводить в верхнем блоке
  hit: false,
- sizes: ["M", "L", "XL"],
+ // Обычная рамка карточки
+ featured: false,
+ // Доступные размеры
+ sizes: ["S", "M", "L", "XL", "XXL"],
+ // Замеры в см для штанов: [длина, пояс, выход снизу]
  m: {
- M: ["69 см", "61 см", "62 см"],
- L: ["72 см", "64 см", "64 см"],
- XL: ["74 см", "67 см", "66 см"]
+ S: ["100 см", "38 см", "22 см"],
+ M: ["103 см", "40 см", "23 см"],
+ L: ["106 см", "42 см", "24 см"],
+ XL: ["109 см", "44 см", "25 см"],
+ XXL: ["112 см", "46 см", "26 см"]
  },
- imgs: [pic("СВИТШОТ", "Тёмно-синий", "#F1F5F9", "#111827")],
- desc: "Хлопковый трикотаж без начёса, расслабленный крой на каждый день."
+ // ЗАМЕНИ НА ИМЕНА ФАЙЛОВ ФОТО БЕЛЫХ ШТАНОВ
+ imgs: [
+ "white-pants-1.jpg",
+ "white-pants-2.jpg"
+ ],
+ // Описание без смайликов
+ desc: "Белые штаны из плотного трикотажа с вышивкой логотипа, бирками и ярлыками. Продажа только оптом по 1 800 руб. за штуку, доставка по Росс // Отзывы покупателей
+ reviews: [
+ { name: "Никита", rate: "5.0", text: "трикотаж плотный не просвечивает вышивка ровная все бирки на месте" },
+ { name: "Руслан", rate: "5.0", text: "размеры соответствуют забрали партию без брака" }
+ ]
  },
  {
- id: "p5",
- title: "Кроссовки беговые серый меланж",
- cat: "Обувь",
- price: 5490,
+ // Уникальный код чёрных штанов
+ id: "chrome-pants-black",
+ // Название на карточке
+ title: "Штаны Chrome Hearts (чёрные)",
+ // Категория из списка CATS
+ cat: "Штаны",
+ // Оптовая цена за штуку
+ price: 1800,
+ // Подпись рядом с ценой
+ priceNote: "опт за шт",
+ // Статус: только оптом
  status: "pre",
+ // Короткая плашка на фото
+ dealTag: "Авито / Опт",
+ // Не выводить в верхнем блоке
  hit: false,
- sizes: ["S", "M", "L", "XL"],
+ // Обычная рамка карточки
+ featured: false,
+ // Доступные размеры
+ sizes: ["S", "M", "L", "XL", "XXL"],
+ // Замеры в см для штанов: [длина, пояс, выход снизу]
  m: {
- S: ["25.5 см", "EU 40", "—"],
- M: ["26.5 см", "EU 41", "—"],
- L: ["27.5 см", "EU 42.5", "—"],
- XL: ["28.5 см", "EU 44", "—"]
+ S: ["100 см", "38 см", "22 см"],
+ M: ["103 см", "40 см", "23 см"],
+ L: ["106 см", "42 см", "24 см"],
+ XL: ["109 см", "44 см", "25 см"],
+ XXL: ["112 см", "46 см", "26 см"]
  },
- imgs: [pic("КРОССОВКИ", "Серый меланж", "#F3F4F6", "#111827")],
- desc: "Дышащая сетка, замшевые накладки и мягкая подошва EVA."
+ // ЗАМЕНИ НА ИМЕНА ФАЙЛОВ ФОТО ЧЁРНЫХ ШТАНОВ
+ imgs: [
+ "black-pants-1.jpg",
+ "black-pants-2.jpg"
+ ],
+ // Описание без смайликов
+ desc: "Чёрные штаны из плотного трикотажа с вышивкой логотипа, бирками и ярлыками. Продажа только оптом по 1 800 руб. за штуку, доставка по Рос // Отзывы покупателей
+ reviews: [
+ { name: "Владислав", rate: "5.0", text: "цвет насыщенный черный после стирки не полиняли" },
+ { name: "Егор", rate: "5.0", text: "сидят свободно резинка плотная посылка доехала быстро" }
+ ]
  },
  {
- id: "p6",
- title: "Наушники TWS ANC Pro",
- cat: "Техника и гаджеты",
+ // Пример карточки для раздела Техника
+ id: "tws-anc-pro",
+ // Название товара
+ title: "Беспроводные наушники ANC Pro",
+ // Категория Техника
+ cat: "Техника",
+ // Цена числом
  price: 2990,
+ // Подпись рядом с ценой
+ priceNote: "",
+ // Статус наличия
  status: "in",
+ // Короткая плашка на фото
+ dealTag: "Авито Доставка",
+ // Не выводить в верхнем блоке
  hit: false,
+ // Обычная рамка карточки
+ featured: false,
+ // Для техники указывается One Size
  sizes: ["One Size"],
+ // Для техники: [габариты, связь, автономность]
  m: {
  "One Size": ["60×45 мм", "BT 5.3", "До 28 ч"]
  },
- imgs: [pic("TWS ANC", "USB-C", "#F8FAFC", "#10B981")],
- desc: "Активное шумоподавление, режим прозрачности и проверка перед отправкой."
+ // ЗАМЕНИ НА ИМЯ ФАЙЛА ФОТО ТЕХНИКИ
+ imgs: [
+ "tech-1.jpg"
+ ],
+ // Описание без смайликов
+ desc: "Активное шумоподавление, режим прозрачности и зарядка через USB-C. Перед отправкой проверяем работу каждого комплекта.",
+ // Отзывы покупателей
+ reviews: [
+ { name: "Денис", rate: "5.0", text: "подключились сразу шумодав рабочий звук чистый" }
+ ]
  }
+ /* НОВЫЕ КАРТОЧКИ (ХУДИ, ОБУВЬ, ТЕХНИКА) ВСТАВЛЯЙ СЮДА ЧЕРЕЗ ЗАПЯТУЮ */
  ];
  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
  if (tg) {
@@ -596,6 +728,14 @@ title + '</text>' +
  const u = "https://t.me/" + MANAGER + "?text=" + encodeURIComponent(t);
  return tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, "_blank", "noopener");
  };
+ function bindImgFallback(root) {
+ root.querySelectorAll("img[data-file]").forEach((img) => {
+ img.onerror = () => {
+ img.onerror = null;
+ img.src = fallbackPic(img.dataset.file);
+ };
+ });
+ }
  function syncFav() {
  $("favNum").textContent = favs.length;
  $("favNum").classList.toggle("hidden", !favs.length);
@@ -606,7 +746,7 @@ title + '</text>' +
  $("catsNav").classList.toggle("hidden", !vis);
  if (!vis) return;
  $("catsNav").innerHTML = CATS.map((c) =>
- '<button type="button" class="cat' + (c === cat ? " active" : "") + '" data-c="' + c + '">' + c + '</button>'
+ "<button type='button' class='cat" + (c === cat ? " active" : "") + "' data-c='" + c + "'>" + c + "</button>"
  ).join("");
  $("catsNav").querySelectorAll("[data-c]").forEach((b) => {
  b.onclick = () => {
@@ -622,16 +762,14 @@ title + '</text>' +
  });
  if (tab === "info") {
  $("main").innerHTML =
- '<section class="card-box" style="padding:16px;">' +
- '<div style="font-size:12px;font-weight:700;color:#10B981;">★ 5.0 на Авито</div>' +
- '<h2 style="margin:6px 0 8px;font-size:18px;">Доставка и оплата</h2>' +
- '<p style="margin:0 0 14px;font-size:13px;line-height:1.45;color:#6B7280;">В наличии в Кирове — отправка в день заказа.
-Под заказ — 10–14 дней.</p>' +
- '<div style="display:flex;flex-direction:column;gap:8px;">' +
- '<button id="iAvito" type="button" class="btn-green">Профиль на Авито</button>' +
- '<button id="iTg" type="button" class="btn-dark">Написать менеджеру в ТГ</button>' +
- '</div>' +
- '</section>';
+ "<section class='card-box' style='padding:16px;'>" +
+ "<div style='font-size:12px;font-weight:700;color:#10B981;'>★ 5.0 на Авито</div>" +
+ "<h2 style='margin:6px 0 8px;font-size:18px;'>Доставка и оплата</h2>" +
+ "<p style='margin:0 0 14px;font-size:13px;line-height:1.45;color:#6B7280;'>Розница в наличии отправляется из Кирова через Авито Доставку. О "<div style='display:flex;flex-direction:column;gap:8px;'>" +
+ "<button id='iAvito' type='button' class='btn-green'>Профиль на Авито</button>" +
+ "<button id='iTg' type='button' class='btn-dark'>Написать менеджеру в ТГ</button>" +
+ "</div>" +
+ "</section>";
  $("iAvito").onclick = () => openUrl(AVITO_URL);
  $("iTg").onclick = () => openChat("Привет! Вопрос по заказу в KMK Store");
  return;
@@ -644,37 +782,39 @@ title + '</text>' +
  );
  const hit = PRODUCTS.find((p) => p.hit);
  const hitHtml = hit && tab === "home" && cat === "Все" && !q
- ? '<section class="card-box hit" data-id="' + hit.id + '">' +
- '<div class="hit-img"><img src="' + hit.imgs[0] + '" alt="' + hit.title + '" /></div>' +
- '<div class="hit-info">' +
- '<div>' +
- '<span class="hit-badge">ХИТ СЕЗОНА</span>' +
- '<h2 class="hit-title">' + hit.title + '</h2>' +
- '<div class="hit-price">' + rub(hit.price) + '</div>' +
- '</div>' +
- '<button type="button" class="btn-green">Смотреть</button>' +
- '</div>' +
- '</section>'
+ ? "<section class='card-box hit' data-id='" + hit.id + "'>" +
+ "<div class='hit-img'><img src='" + hit.imgs[0] + "' data-file='" + hit.imgs[0] + "' alt='" + hit.title + "' /></div>" +
+ "<div class='hit-info'>" +
+ "<div>" +
+ "<span class='hit-badge'>" + hit.dealTag + "</span>" +
+ "<h2 class='hit-title'>" + hit.title + "</h2>" +
+ "<div class='hit-price'>" + rub(hit.price) + "</div>" +
+ "</div>" +
+ "<button type='button' class='btn-green'>Смотреть</button>" +
+ "</div>" +
+ "</section>"
  : "";
  if (!list.length) {
- $("main").innerHTML = hitHtml + '<div class="card-box" style="padding:24px;text-align:center;color:#6B7280;font-size:
-14px;">Ничего не найдено</div>';
+ $("main").innerHTML = hitHtml + "<div class='card-box' style='padding:24px;text-align:center;color:#6B7280;font-size:14px;'>В этой категории по bindImgFallback($("main"));
+ $("main").querySelectorAll("[data-id]").forEach((el) => {
+ el.onclick = () => openSheet(el.dataset.id);
+ });
  return;
  }
- $("main").innerHTML = hitHtml + '<section class="grid">' + list.map((p) => {
+ $("main").innerHTML = hitHtml + "<section class='grid'>" + list.map((p) => {
  const f = favs.includes(p.id);
- return '<article class="item" data-id="' + p.id + '">' +
- '<div class="item-media">' +
- '<img src="' + p.imgs[0] + '" alt="' + p.title + '" />' +
- '<span class="st' + (p.status === "pre" ? " pre" : "") + '">' + (p.status === "in" ? "В наличии" : "Под заказ") + '</
-span>' +
- '<button type="button" class="fav' + (f ? " on" : "") + '" data-f="' + p.id + '">' + (f ? "♥" : "♡") + '</button>' +
- '</div>' +
- '<div class="item-price">' + rub(p.price) + '</div>' +
- '<div class="item-title">' + p.title + '</div>' +
- '<div class="item-sizes">Размеры: ' + p.sizes.join(", ") + '</div>' +
- '</article>';
- }).join("") + '</section>';
+ return "<article class='item" + (p.featured ? " featured" : "") + "' data-id='" + p.id + "'>" +
+ "<div class='item-media'>" +
+ "<img src='" + p.imgs[0] + "' data-file='" + p.imgs[0] + "' alt='" + p.title + "' />" +
+ "<span class='st" + (p.status === "pre" ? " pre" : "") + "'>" + (p.status === "in" ? "В наличии" : "Только опт") + "</span>" +
+ "<span class='avito-chip'>" + p.dealTag + "</span>" +
+ "<button type='button' class='fav" + (f ? " on" : "") + "' data-f='" + p.id + "'>" + (f ? "♥" : "♡") + "</button>" +
+ "</div>" +
+ "<div class='item-price'>" + rub(p.price) + (p.priceNote ? " <span style='font-size:10px;font-weight:600;color:#6B7280;'>/ шт</span>" : "") +  "<div class='item-title'>" + p.title + "</div>" +
+ "<div class='item-sizes'>Размеры: " + p.sizes.join(", ") + "</div>" +
+ "</article>";
+ }).join("") + "</section>";
+ bindImgFallback($("main"));
  $("main").querySelectorAll("[data-id]").forEach((el) => {
  el.onclick = () => openSheet(el.dataset.id);
  });
@@ -691,39 +831,55 @@ span>' +
  });
  }
  function drawSheet() {
- const tech = cur.sizes.length === 1 && cur.sizes[0] === "One Size";
  const ms = cur.m[curSize];
+ const isPants = cur.cat === "Штаны";
+ const isTech = cur.cat === "Техника";
+ const labels = isTech
+ ? ["Габариты", "Связь", "Заряд"]
+ : (isPants ? ["Длина", "Пояс", "Выход"] : ["Спина", "Грудь", "Рукав"]);
+ const reviewsHtml = cur.reviews && cur.reviews.length
+ ? "<div class='reviews-block'><div class='reviews-title'>Отзывы покупателей</div>" +
+ cur.reviews.map((r) =>
+ "<div class='review-item'>" +
+ "<div class='review-head'><span>" + r.name + "</span><span class='review-rate'>Оценка " + r.rate + "</span></div>" +
+ "<div>" + r.text + "</div>" +
+ "</div>"
+ ).join("") +
+ "</div>"
+ : "";
  $("sheetBody").innerHTML =
- '<div class="gallery">' +
- '<img src="' + cur.imgs[curImg] + '" alt="' + cur.title + '" />' +
+ "<div class='gallery'>" +
+ "<img src='" + cur.imgs[curImg] + "' data-file='" + cur.imgs[curImg] + "' alt='" + cur.title + "' />" +
  (cur.imgs.length > 1
- ? '<div class="dots">' + cur.imgs.map((_, i) =>
- '<button type="button" class="dot' + (i === curImg ? " active" : "") + '" data-i="' + i + '"></button>'
- ).join("") + '</div>'
+ ? "<div class='dots'>" + cur.imgs.map((_, i) =>
+ "<button type='button' class='dot" + (i === curImg ? " active" : "") + "' data-i='" + i + "'></button>"
+ ).join("") + "</div>"
  : "") +
- '</div>' +
- '<div style="margin-top:12px;font-size:11px;font-weight:700;color:' + (cur.status === "in" ? "#10B981" : "#6B7280") + ';">'
-+
- (cur.status === "in" ? "В наличии в Кирове / РФ" : "Под заказ из Китая") +
- '</div>' +
- '<h2 style="margin:6px 0 4px;font-size:19px;">' + cur.title + '</h2>' +
- '<div style="font-size:22px;font-weight:800;">' + rub(cur.price) + '</div>' +
- '<div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">' +
- '<strong>Размер</strong>' +
- '<button id="mBtn" type="button" style="font-size:12px;font-weight:600;color:#10B981;text-decoration:underline;">Таблица
-замеров</button>' +
- '</div>' +
- '<div class="sizes">' + cur.sizes.map((s) =>
- '<button type="button" class="sz' + (s === curSize ? " active" : "") + '" data-s="' + s + '">' + s + '</button>'
- ).join("") + '</div>' +
+ "</div>" +
+ "<div style='margin-top:12px;display:flex;gap:8px;align-items:center;'>" +
+ "<span style='font-size:11px;font-weight:700;color:" + (cur.status === "in" ? "#10B981" : "#111827") + ";'>" +
+ (cur.status === "in" ? "В наличии в Кирове" : "Только оптом · РФ и СНГ") +
+ "</span>" +
+ "<span style='font-size:10px;font-weight:700;background:#F5F5F7;padding:2px 8px;border-radius:999px;'>" + cur.dealTag + "</span>" +
+ "</div>" +
+ "<h2 style='margin:6px 0 4px;font-size:19px;'>" + cur.title + "</h2>" +
+ "<div style='font-size:22px;font-weight:800;'>" + rub(cur.price) + (cur.priceNote ? " <span style='font-size:12px;font-weight:600;color:#6B7280 "<div style='margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;'>" +
+ "<strong>Размер</strong>" +
+ "<button id='mBtn' type='button' style='font-size:12px;font-weight:600;color:#10B981;text-decoration:underline;'>Таблица замеров</button>" +
+ "</div>" +
+ "<div class='sizes'>" + cur.sizes.map((s) =>
+ "<button type='button' class='sz" + (s === curSize ? " active" : "") + "' data-s='" + s + "'>" + s + "</button>"
+ ).join("") + "</div>" +
  (showM && ms
- ? '<div class="measures">' +
- '<div><div style="color:#6B7280;">' + (tech ? "Габариты" : "Спина") + '</div><strong>' + ms[0] + '</strong></div>' +
- '<div><div style="color:#6B7280;">' + (tech ? "Интерфейс" : "Грудь") + '</div><strong>' + ms[1] + '</strong></div>' +
- '<div><div style="color:#6B7280;">' + (tech ? "Заряд" : "Рукав") + '</div><strong>' + ms[2] + '</strong></div>' +
- '</div>'
+ ? "<div class='measures'>" +
+ "<div><div style='color:#6B7280;'>" + labels[0] + "</div><strong>" + ms[0] + "</strong></div>" +
+ "<div><div style='color:#6B7280;'>" + labels[1] + "</div><strong>" + ms[1] + "</strong></div>" +
+ "<div><div style='color:#6B7280;'>" + labels[2] + "</div><strong>" + ms[2] + "</strong></div>" +
+ "</div>"
  : "") +
- '<p style="margin:14px 0 0;font-size:13px;line-height:1.45;color:#6B7280;">' + cur.desc + '</p>';
+ "<p style='margin:14px 0 0;font-size:13px;line-height:1.45;color:#6B7280;'>" + cur.desc + "</p>" +
+ reviewsHtml;
+ bindImgFallback($("sheetBody"));
  $("sheetBody").querySelectorAll("[data-i]").forEach((b) => {
  b.onclick = () => { curImg = Number(b.dataset.i); drawSheet(); };
  });
