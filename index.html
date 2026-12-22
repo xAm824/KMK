@@ -13,243 +13,309 @@
       --text: #111827;
       --muted: #6B7280;
       --accent: #10B981;
+      --danger: #EF4444;
       --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
-      background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Arial, sans-serif;
+    body {
+      margin: 0; padding: 0 0 96px 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      overflow-x: hidden;
     }
-    body { padding-bottom: 100px; }
-    button, input { font-family: inherit; }
+    button, input, select, textarea { font-family: inherit; }
     button { border: 0; background: none; color: inherit; cursor: pointer; padding: 0; }
     img { display: block; max-width: 100%; }
-    svg { display: block; width: 20px; height: 20px; flex-shrink: 0; }
     .hidden { display: none !important; }
-    .wrap { max-width: 480px; margin: 0 auto; padding: 12px 14px 0; }
+
+    .wrap { max-width: 520px; margin: 0 auto; padding: 12px 14px 0; }
     .header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo {
-      width: 36px; height: 36px; border-radius: 11px; background: var(--text); color: #fff;
-      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 12px; background: var(--text); color: #fff;
+      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; border: 1px solid rgba(0, 0, 0, 0.06);
     }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
     .brand-name { font-size: 16px; font-weight: 700; line-height: 1.2; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .avito-pill {
-      background: var(--surface); border-radius: 999px; padding: 7px 12px;
-      font-size: 12px; font-weight: 600; box-shadow: var(--shadow); flex-shrink: 0;
+      background: var(--surface); border-radius: 999px; padding: 7px 11px;
+      font-size: 11.5px; font-weight: 600; box-shadow: var(--shadow); flex-shrink: 0;
     }
     .avito-pill span { color: var(--accent); }
-    .search-box { position: relative; margin-bottom: 12px; }
-    .search-icon {
-      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
-      font-size: 14px; color: var(--muted); pointer-events: none;
-    }
+    .search-box { position: relative; margin-bottom: 10px; }
     .search-input {
-      width: 100%; background: var(--surface); border: 1px solid rgba(0, 0, 0, 0.06);
-      border-radius: 12px; padding: 11px 36px 11px 36px; font-size: 14px; color: var(--text);
+      width: 100%; background: var(--surface); border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 12px; padding: 11px 36px 11px 14px; font-size: 14px; color: var(--text);
       box-shadow: var(--shadow); outline: none;
     }
-    .search-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); padding: 4px 6px; }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+    .search-clear {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      font-size: 13px; color: var(--muted); padding: 4px 6px;
+    }
+
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
     .cats::-webkit-scrollbar { display: none; }
     .cat {
       flex-shrink: 0; background: var(--surface); color: var(--text); border-radius: 999px;
       padding: 8px 14px; font-size: 12px; font-weight: 600; box-shadow: var(--shadow);
     }
     .cat.active { background: var(--text); color: #fff; }
-    .card-box { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); }
-    .hit {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px; margin-bottom: 12px; cursor: pointer;
-      background: linear-gradient(145deg, #FFFFFF 0%, #F0FDF4 100%);
-      border: 1.5px solid rgba(16, 185, 129, 0.48);
-      box-shadow: 0 8px 26px rgba(16, 185, 129, 0.14), 0 0 0 3px #FFFFFF;
+
+    .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .sort-sel {
+      flex: 1; background: var(--surface); border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600; color: var(--text);
+      box-shadow: var(--shadow); outline: none;
     }
-    .hit-img { aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: var(--media); }
+    .stock-pill {
+      background: var(--surface); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 10px;
+      padding: 8px 11px; font-size: 12px; font-weight: 600; color: var(--muted); box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+    .stock-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .hit {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F0FDF4 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.5);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 8px 24px rgba(16, 185, 129, 0.14);
+      border-radius: 20px; padding: 10px; margin-bottom: 12px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; cursor: pointer;
+    }
+    .hit-img { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: var(--media); }
     .hit-img img { width: 100%; height: 100%; object-fit: cover; }
     .hit-info { display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0; }
-    .hit-badge { display: inline-block; background: var(--text); color: #fff; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-    .hit-title { margin: 8px 0 4px; font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .hit-badge { display: inline-block; background: var(--text); color: #fff; font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .hit-title { margin: 8px 0 4px; font-size: 15px; font-weight: 700; line-height: 1.25; }
     .hit-price { font-size: 18px; font-weight: 800; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .item {
+
+    .catalog { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card {
       background: var(--surface); border-radius: 16px; padding: 8px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; cursor: pointer; border: 1px solid rgba(17, 24, 39, 0.04);
+      display: flex; flex-direction: column; cursor: pointer; border: 1px solid rgba(17, 24, 39, 0.05);
     }
-    .item.featured {
+    .card.featured {
       background: linear-gradient(180deg, #FFFFFF 0%, #F2FBF7 100%);
       border: 1.5px solid rgba(16, 185, 129, 0.55);
-      box-shadow: 0 0 0 2px #FFFFFF, 0 8px 24px rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 8px 22px rgba(16, 185, 129, 0.14);
     }
-    .item-media { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--media); }
-    .item-media img { width: 100%; height: 100%; object-fit: cover; }
-    .st { position: absolute; left: 7px; top: 7px; font-size: 10px; font-weight: 600; color: #fff; padding: 3px 8px; border-radius: 999px; background: var(--accent); }
-    .st.pre { background: rgba(17, 24, 39, 0.84); }
+    .card-media { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--media); }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; }
+    .st { position: absolute; left: 7px; top: 7px; font-size: 10px; font-weight: 700; color: #fff; padding: 3px 8px; border-radius: 999px; background: var(--accent); }
+    .st.opt { background: rgba(17, 24, 39, 0.85); }
+    .disc-badge {
+      position: absolute; left: 7px; top: 31px; font-size: 10px; font-weight: 800; color: #fff;
+      background: var(--danger); padding: 2px 7px; border-radius: 999px;
+    }
     .avito-chip {
       position: absolute; left: 7px; bottom: 7px; font-size: 9.5px; font-weight: 700; color: var(--text);
       background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 2px 7px; border-radius: 999px;
     }
-    .fav {
+    .fav-btn {
       position: absolute; right: 7px; top: 7px; width: 28px; height: 28px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92); display: flex; align-items: center; justify-content: center;
-      font-size: 14px; color: var(--muted);
+      background: rgba(255, 255, 255, 0.94); font-size: 14px; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
     }
-    .fav.on { color: var(--accent); }
-    .item-price { margin-top: 8px; font-size: 16px; font-weight: 800; }
-    .item-title { margin: 4px 0 6px; font-size: 13px; font-weight: 500; line-height: 1.3; }
-    .item-sizes { margin-top: auto; font-size: 11px; color: var(--muted); }
+    .fav-btn.on { color: var(--accent); }
+    .price-row { margin-top: 8px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .price { font-size: 16px; font-weight: 800; }
+    .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+    .title { margin: 4px 0 6px; font-size: 13px; font-weight: 500; line-height: 1.3; }
+    .swatches { display: flex; gap: 6px; margin-bottom: 6px; }
+    .swatch { width: 16px; height: 16px; border-radius: 999px; border: 1.5px solid rgba(0, 0, 0, 0.25); }
+    .swatch.active { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--text); }
+    .sizes-line { margin-top: auto; font-size: 11px; color: var(--muted); }
     .btn-green { width: 100%; background: var(--accent); color: #fff; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 700; }
     .btn-dark { width: 100%; border: 1px solid var(--text); background: #fff; color: var(--text); border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 600; }
-    .nav-wrap { position: fixed; left: 0; right: 0; bottom: 12px; z-index: 30; display: flex; justify-content: center; padding: 0 14px; pointer-events: none; }
-    .nav {
-      pointer-events: auto; width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, 1fr);
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border: 1px solid rgba(0, 0, 0, 0.06);
-      border-radius: 999px; padding: 6px 8px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    .btn-soft { width: 100%; background: var(--bg); color: var(--text); border-radius: 12px; padding: 10px; font-size: 12.5px; font-weight: 600; }
+
+    .nav-bar {
+      position: fixed; left: 14px; right: 14px; bottom: 12px; max-width: 492px; margin: 0 auto;
+      background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 999px; padding: 6px 8px; display: grid; grid-template-columns: repeat(4, 1fr);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.09); z-index: 30;
     }
-    .tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 999px; font-size: 10px; font-weight: 600; color: var(--muted); }
-    .tab.active { background: rgba(0, 0, 0, 0.05); color: var(--text); }
-    .tab-ico { font-size: 15px; line-height: 18px; }
-    .badge-num { position: absolute; top: 2px; right: 20%; min-width: 16px; height: 16px; line-height: 16px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 9px; font-weight: 700; text-align: center; padding: 0 4px; }
-    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.45); display: flex; align-items: flex-end; justify-content: center; }
-    .modal.center { align-items: center; padding: 16px; }
-    .sheet { width: 100%; max-width: 480px; height: 90vh; background: #fff; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; overflow: hidden; }
-    .sheet-top { position: relative; display: flex; justify-content: center; padding: 12px 16px 8px; }
-    .bar { width: 40px; height: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.16); }
-    .x-btn { position: absolute; right: 14px; top: 8px; width: 32px; height: 32px; border-radius: 999px; background: var(--bg); font-size: 14px; font-weight: 700; }
-    .sheet-body { flex: 1; overflow-y: auto; padding: 0 16px 20px; }
-    .sheet-foot { border-top: 1px solid rgba(0, 0, 0, 0.06); padding: 12px 16px 18px; display: flex; flex-direction: column; gap: 8px; }
-    .gallery { position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: var(--media); }
-    .gallery img { width: 100%; height: 100%; object-fit: cover; }
-    .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; }
-    .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(17, 24, 39, 0.3); }
-    .dot.active { width: 20px; background: var(--text); }
-    .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .tab-btn { padding: 7px 4px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; }
+    .tab-btn.active { background: rgba(0, 0, 0, 0.06); color: var(--text); }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.48);
+      z-index: 60; display: none; justify-content: center; align-items: flex-end;
+    }
+    .modal-overlay.center { align-items: center; padding: 16px; }
+    .modal-sheet {
+      background: #fff; width: 100%; max-width: 520px; max-height: 92vh;
+      border-radius: 22px 22px 0 0; overflow-y: auto; padding: 14px 16px 24px; position: relative;
+    }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 390px; border-radius: 20px; padding: 18px; position: relative;
+    }
+    .modal-close {
+      position: absolute; right: 12px; top: 12px; width: 32px; height: 32px;
+      border-radius: 999px; background: var(--bg); font-size: 14px; font-weight: 700; z-index: 5;
+    }
+    .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; border-radius: 14px; }
+    .gallery img { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; background: var(--media); }
+    .sz-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
     .sz { padding: 8px 14px; border-radius: 10px; background: var(--bg); font-size: 13px; font-weight: 600; }
     .sz.active { background: var(--text); color: #fff; }
-    .measures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--bg); border-radius: 12px; padding: 10px; margin-top: 10px; font-size: 12px; }
-    .reviews-block { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(0, 0, 0, 0.06); }
-    .review-item { background: var(--bg); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 12px; line-height: 1.4; }
-    .review-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
-    .dialog { width: 100%; max-width: 380px; background: #fff; border-radius: 20px; padding: 18px; position: relative; }
+    .measures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--bg); border-radius: 12px; padding: 10px; margin-bottom: 12px; font-size: 12px; }
+    .rev { background: var(--bg); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; font-size: 12px; }
+    .info-card { background: var(--surface); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); }
+
+    .adm-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
+    .adm-tab { background: var(--bg); border-radius: 10px; padding: 8px 4px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .adm-tab.active { background: var(--text); color: #fff; }
+    .adm-field { width: 100%; background: var(--bg); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 10px; padding: 9px 11px; font-size: 13px; margin-bottom: 8px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-card { background: var(--bg); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .stat-val { font-size: 18px; font-weight: 800; }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .sale-row { background: var(--bg); border-radius: 10px; padding: 9px 10px; margin-bottom: 6px; font-size: 12px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="header">
+    <div class="header">
       <div class="brand">
-        <div class="logo">KMK</div>
+        <div class="logo" id="brand-logo"><img src="logo.png" alt="KMK" onerror="this.parentNode.innerText='KMK'" /></div>
         <div>
           <div class="brand-name">KMK Store</div>
-          <div class="brand-sub">Одежда и гаджеты · Киров</div>
+          <div class="brand-sub">Одежда и гаджеты · Доставка по всей России</div>
         </div>
       </div>
-      <button id="avitoBtn" type="button" class="avito-pill"><span>★</span> 5.0 на Авито</button>
-    </header>
-    <div id="searchWrap" class="search-box">
-      <span class="search-icon">⌕</span>
-      <input id="searchInput" class="search-input" type="search" placeholder="Поиск футболки, бомбера, штанов..." />
-      <button id="clearBtn" type="button" class="search-clear hidden">✕</button>
+      <button type="button" class="avito-pill" onclick="openModal('avito-modal')"><span>★</span> 4.7 · 13 отзывов</button>
     </div>
-    <nav id="catsNav" class="cats"></nav>
-    <main id="main"></main>
-  </div>
-  <div class="nav-wrap">
-    <nav class="nav">
-      <button type="button" data-tab="home" class="tab active"><span class="tab-ico">⌂</span><span>Главная</span></button>
-      <button type="button" data-tab="catalog" class="tab"><span class="tab-ico">▦</span><span>Каталог</span></button>
-      <button type="button" data-tab="favorites" class="tab"><span class="tab-ico">♡</span><span id="favNum" class="badge-num hidden">0</span><span>Избранное</span></button>
-      <button type="button" data-tab="info" class="tab"><span class="tab-ico">ⓘ</span><span>Инфо</span></button>
-    </nav>
-  </div>
-  <div id="productModal" class="modal hidden">
-    <div class="sheet">
-      <div class="sheet-top"><div class="bar"></div><button id="closeSheet" type="button" class="x-btn">✕</button></div>
-      <div id="sheetBody" class="sheet-body"></div>
-      <div class="sheet-foot">
-        <button id="buyAvito" type="button" class="btn-green">Заказать через Авито Доставку</button>
-        <button id="buyTg" type="button" class="btn-dark">Написать менеджеру в ТГ</button>
-      </div>
+
+    <div id="search-box" class="search-box">
+      <input id="search-input" class="search-input" type="search" placeholder="Поиск футболки, бомбера, штанов..." oninput="onSearchInput()" />
+      <button id="clear-btn" type="button" class="search-clear hidden" onclick="clearSearch()">✕</button>
+    </div>
+
+    <div id="cats-bar" class="cats"></div>
+    <div id="toolbar" class="toolbar">
+      <select id="sort-select" class="sort-sel" onchange="renderCatalog()">
+        <option value="default">По популярности</option>
+        <option value="price_asc">Сначала дешевле</option>
+        <option value="price_desc">Сначала дороже</option>
+        <option value="discount">Со скидкой</option>
+      </select>
+      <button type="button" id="stock-toggle" class="stock-pill" onclick="toggleOnlyStock()">Только в наличии</button>
+    </div>
+
+    <div id="hit-box"></div>
+    <div id="catalog" class="catalog"></div>
+    <div id="info-box" class="info-card" style="display:none;">
+      <div style="font-size:12px;font-weight:700;color:#10B981;">★ 4.7 на Авито · Скидка 5% от 2 товаров</div>
+      <h2 style="margin:6px 0 8px;font-size:18px;">Доставка и оплата</h2>
+      <p style="margin:0 0 14px;font-size:13px;line-height:1.45;color:#6B7280;">Отправляем заказы по всей России и СНГ через Авито Доставку (с проверкой и примеркой в пункте выдачи) или СДЭК. Также доступна личная встреча по договорённости.</p>
+      <button type="button" class="btn-green" style="margin-bottom:8px;" onclick="openAvito()">Открыть профиль на Авито</button>
+      <button type="button" class="btn-dark" style="margin-bottom:8px;" onclick="openTgChat('Привет! Хочу оформить заказ в KMK Store')">Написать менеджеру @kmk_43k</button>
+      <button type="button" class="btn-soft" onclick="openTgChat('Привет! Хочу договориться о личной встрече по товару из KMK Store')">Договориться о личной встрече</button>
     </div>
   </div>
-  <div id="avitoModal" class="modal center hidden">
-    <div class="dialog">
-      <button id="closeAvito" type="button" class="x-btn">✕</button>
-      <div style="font-size:12px;font-weight:700;color:#10B981;">★ 5.0 на Авито</div>
+  <div class="nav-bar">
+    <button type="button" class="tab-btn active" onclick="selectTab('home', this)">Главная</button>
+    <button type="button" class="tab-btn" onclick="selectTab('catalog', this)">Каталог</button>
+    <button type="button" class="tab-btn" id="fav-tab-btn" onclick="selectTab('fav', this)">Избранное</button>
+    <button type="button" class="tab-btn" onclick="selectTab('info', this)">Инфо</button>
+  </div>
+
+  <div id="product-modal" class="modal-overlay" onclick="closeModal('product-modal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeModal('product-modal')">✕</button>
+      <div id="sheet-content"></div>
+    </div>
+  </div>
+
+  <div id="avito-modal" class="modal-overlay center" onclick="closeModal('avito-modal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeModal('avito-modal')">✕</button>
+      <div style="font-size:12px;font-weight:700;color:#10B981;">★ 4.7 на Авито · 13 отзывов</div>
       <h2 style="margin:6px 0 8px;font-size:18px;">KMK Store</h2>
-      <p style="margin:0 0 14px;font-size:13px;line-height:1.45;color:#6B7280;">Розница в наличии отправляется из Кирова через Авито Доставку. Оптовые позиции отправляем по России и СНГ.</p>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button id="openAvito" type="button" class="btn-green">Открыть профиль на Авито</button>
-        <button id="openTgInfo" type="button" class="btn-dark">Задать вопрос менеджеру</button>
-      </div>
+      <p style="margin:0 0 14px;font-size:13px;line-height:1.45;color:#6B7280;">Подтверждённый профиль на Авито, 22 продажи с Авито Доставкой и скидка 5% при заказе от 2 товаров. Отправляем по всей России и СНГ или передаём при личной встрече.</p>
+      <button type="button" class="btn-green" style="margin-bottom:8px;" onclick="openAvito()">Открыть профиль на Авито</button>
+      <button type="button" class="btn-dark" onclick="openTgChat('Привет! Хочу уточнить наличие в KMK Store')">Написать менеджеру @kmk_43k</button>
     </div>
   </div>
+
+  <div id="admin-modal" class="modal-overlay" onclick="closeModal('admin-modal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeModal('admin-modal')">✕</button>
+      <div id="admin-body"></div>
+    </div>
+  </div>
+
   <script>
-    // Ник менеджера в Telegram (без @) и ссылка на профиль Авито
-    const MANAGER = "MaXiLaRd";
-    const AVITO_URL = "https://avito.ru";
-    const FAV_KEY = "kmk_favs_v1";
-
-    // Заглушка, если конкретный файл фото ещё не загружен в репозиторий
-    function fallbackPic(label) {
-      const svg = "<svg xmlns='http://w3.org' width='600' height='800' viewBox='0 0 600 800'><rect width='600' height='800' fill='#F3F4F6'/><text x='300' y='390' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='700' fill='#6B7280'>" + label + "</text></svg>";
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    // Все категории витрины
+    const SLASH = String.fromCharCode(47);
+    const TG_MANAGER = "kmk_43k";
+    const ADMIN_PASS = "churboss8438";
+    const AVITO_URL = "https:" + SLASH + SLASH + "www.avito.ru" + SLASH + "brands" + SLASH + "46cb58cb29bc1c886fea2fb55ef8a998?src=sharing";
+    const COUNTER_BASE = "https:" + SLASH + SLASH + "api.counterapi.dev" + SLASH + "v1" + SLASH + "kmkstore43";
     const CATS = ["Все", "Футболки", "Куртки", "Штаны", "Худи и свитшоты", "Обувь", "Техника"];
 
-    // Каталог товаров (новые карточки добавляй через запятую перед закрывающей скобкой)
-    const PRODUCTS = [
+    const DEFAULT_PRODUCTS = [
       {
-        id: "lv-tee", // уникальный код товара
-        title: "Футболка Louis Vuitton", // название карточки
-        cat: "Футболки", // категория из списка CATS
-        price: 2490, // цена в рублях
-        priceNote: "", // подпись рядом с ценой
-        status: "in", // "in" = В наличии, "pre" = Только опт
-        dealTag: "Авито Доставка", // короткая плашка на фото
-        hit: true, // true = показывать в верхнем выделенном блоке
-        featured: true, // true = бело-изумрудная подсветка в сетке
-        sizes: ["S", "M", "L"], // доступные размеры
-        m: { S: ["68 см", "53 см", "22 см"], M: ["71 см", "56 см", "23 см"], L: ["74 см", "59 см", "24 см"] }, // замеры в см
-        imgs: ["0o.jpg", "1o.jpg", "2o.jpg"], // фото футболки (латинская o)
+        id: 1,
+        title: "Футболка Louis Vuitton",
+        cat: "Футболки",
+        price: 2490,
+        oldPrice: 3190,
+        priceNote: "",
+        stockNote: "Осталось 3 шт.",
+        inStock: true,
+        dealTag: "Авито Доставка",
+        hit: true,
+        featured: true,
+        colorHex: "#FFFFFF",
+        pairId: null,
+        sizes: ["S", "M", "L"],
+        m: { S: ["68 см", "53 см", "22 см"], M: ["71 см", "56 см", "23 см"], L: ["74 см", "59 см", "24 см"] },
+        imgs: ["0o.jpg", "1o.jpg", "2o.jpg"],
         desc: "Плотный мягкий хлопок, ровный крой и аккуратная фирменная графика. Комфортно садится по фигуре и подходит для повседневных образов.",
         reviews: [
-          { name: "Илья", rate: "5.0", text: "ткань плотная не просвечивает после стирки принт на месте" },
-          { name: "Даниил К.", rate: "5.0", text: "брал м на рост 178 села свободно как надо" }
+          { name: "Илья", text: "ткань плотная не просвечивает после стирки принт на месте" },
+          { name: "Даниил К.", text: "брал м на рост 178 села свободно как надо" }
         ]
       },
       {
-        id: "alpha-bomber", // уникальный код товара
-        title: "Бомбер Alpha Industries", // название карточки
-        cat: "Куртки", // категория из списка CATS
-        price: 5990, // цена в рублях
+        id: 2,
+        title: "Бомбер Alpha Industries",
+        cat: "Куртки",
+        price: 5990,
+        oldPrice: 7490,
         priceNote: "",
-        status: "in",
+        stockNote: "Последний размер XL",
+        inStock: true,
         dealTag: "Авито Доставка",
         hit: false,
         featured: false,
-        sizes: ["XL"], // доступные размеры
-        m: { XL: ["70 см", "65 см", "67 см"] }, // замеры в см
-        imgs: ["0q.jpg", "1q.jpg"], // фото куртки
+        colorHex: "#1E293B",
+        pairId: null,
+        sizes: ["XL"],
+        m: { XL: ["70 см", "65 см", "67 см"] },
+        imgs: ["0q.jpg", "1q.jpg"],
         desc: "Классический милитари-бомбер в глубоком тёмно-синем цвете. Удобная посадка, плотный верх и узнаваемый силуэт на каждый день.",
         reviews: [
-          { name: "Сергей", rate: "5.0", text: "цвет вживую темный красивый молния ходит мягко нитки не торчат" },
-          { name: "Артём", rate: "5.0", text: "xl на плечи 52 сел отлично под худи место еще есть" }
+          { name: "Сергей", text: "цвет вживую темный красивый молния ходит мягко нитки не торчат" },
+          { name: "Артём", text: "xl на плечи 52 сел отлично под худи место еще есть" }
         ]
       },
       {
-        id: "chrome-pants-white", // белые штаны (серия w)
+        id: 3,
         title: "Штаны Chrome Hearts белые",
         cat: "Штаны",
         price: 1800,
+        oldPrice: 2300,
         priceNote: "опт за шт",
-        status: "pre",
+        stockNote: "Партиями по РФ и СНГ",
+        inStock: false,
         dealTag: "Авито / Опт",
         hit: false,
         featured: false,
+        colorHex: "#E5E7EB",
+        pairId: 4,
         sizes: ["S", "M", "L", "XL", "XXL"],
         m: {
           S: ["100 см", "38 см", "22 см"],
@@ -258,23 +324,27 @@
           XL: ["109 см", "44 см", "25 см"],
           XXL: ["112 см", "46 см", "26 см"]
         },
-        imgs: ["0w.jpg", "1w.jpg", "2w.jpg", "3w.jpg", "4w.jpg"], // фото белых штанов
-        desc: "Плотный трикотаж, аккуратная вышивка логотипа, полный комплект бирок и ярлыков. Поставка только оптом по цене 1 800 руб. за штуку, доставка по России и СНГ.",
+        imgs: ["0w.jpg", "1w.jpg", "2w.jpg", "3w.jpg", "4w.jpg"],
+        desc: "Плотный трикотаж, аккуратная вышивка логотипа, полный комплект бирок и ярлыков. Поставка только оптом по цене 1 800 руб. за штуку, доставка по всей России и СНГ.",
         reviews: [
-          { name: "Никита", rate: "5.0", text: "трикотаж тяжелый вышивка ровная все бирки на месте" },
-          { name: "Руслан", rate: "5.0", text: "размеры соответствуют забрали партию без брака" }
+          { name: "Никита", text: "трикотаж тяжелый вышивка ровная все бирки на месте" },
+          { name: "Руслан", text: "размеры соответствуют забрали партию без брака" }
         ]
       },
       {
-        id: "chrome-pants-black", // чёрные штаны (серия e)
+        id: 4,
         title: "Штаны Chrome Hearts чёрные",
         cat: "Штаны",
         price: 1800,
+        oldPrice: 2300,
         priceNote: "опт за шт",
-        status: "pre",
+        stockNote: "Партиями по РФ и СНГ",
+        inStock: false,
         dealTag: "Авито / Опт",
         hit: false,
         featured: false,
+        colorHex: "#111827",
+        pairId: 3,
         sizes: ["S", "M", "L", "XL", "XXL"],
         m: {
           S: ["100 см", "38 см", "22 см"],
@@ -283,221 +353,541 @@
           XL: ["109 см", "44 см", "25 см"],
           XXL: ["112 см", "46 см", "26 см"]
         },
-        imgs: ["0e.jpg", "1e.jpg", "2e.jpg"], // фото чёрных штанов
-        desc: "Плотный трикотаж, аккуратная вышивка логотипа, полный комплект бирок и ярлыков. Поставка только оптом по цене 1 800 руб. за штуку, доставка по России и СНГ.",
+        imgs: ["0e.jpg", "1e.jpg", "2e.jpg"],
+        desc: "Плотный трикотаж, аккуратная вышивка логотипа, полный комплект бирок и ярлыков. Поставка только оптом по цене 1 800 руб. за штуку, доставка по всей России и СНГ.",
         reviews: [
-          { name: "Егор", rate: "5.0", text: "черный насыщенный после стирки не выцвел вышивка аккуратная" },
-          { name: "Денис", rate: "5.0", text: "приехали быстро все размеры совпали" }
+          { name: "Егор", text: "черный насыщенный после стирки не выцвел вышивка аккуратная" },
+          { name: "Денис", text: "приехали быстро все размеры совпали" }
         ]
       }
     ];
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
+
+    const PRODUCTS_KEY = "kmk_products_v1";
+    const SALES_KEY = "kmk_sales_v1";
+    const FAV_KEY = "kmk_favs_v1";
+
+    let PRODUCTS = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(PRODUCTS_KEY) || "null");
+      PRODUCTS = Array.isArray(saved) && saved.length ? saved : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    } catch (e) {
+      PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
     }
 
-    let tab = "home";
-    let cat = "Все";
-    let query = "";
-    let cur = null;
-    let curSize = "";
-    let curImg = 0;
-    let showM = false;
     let favs = [];
     try {
       favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
       if (!Array.isArray(favs)) favs = [];
-    } catch (e) {
-      favs = [];
+    } catch (e) { favs = []; }
+
+    let activeTab = "home";
+    let activeCat = "Все";
+    let onlyStock = false;
+    let selectedSize = "";
+    let currentProduct = null;
+    let showMeasures = false;
+
+    function hitCounter(metric) {
+      try {
+        fetch(COUNTER_BASE + SLASH + metric + SLASH + "up").catch(function () {});
+      } catch (e) {}
     }
 
-    const $ = (id) => document.getElementById(id);
-    const rub = (n) => Number(n).toLocaleString("ru-RU") + " ₽";
-    const openUrl = (u) => (tg && tg.openLink ? tg.openLink(u) : window.open(u, "_blank", "noopener"));
-    const openChat = (t) => {
-      const u = "https://t.me" + MANAGER + "?text=" + encodeURIComponent(t);
-      return tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, "_blank", "noopener");
-    };
+    function openModal(id) { document.getElementById(id).style.display = "flex"; }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
-    function syncFav() {
-      $("favNum").textContent = favs.length;
-      $("favNum").classList.toggle("hidden", !favs.length);
+    function openAvito() {
+      hitCounter("avito");
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+        window.Telegram.WebApp.openLink(AVITO_URL);
+      } else {
+        window.open(AVITO_URL, "_blank");
+      }
     }
 
-    function bindImgFallback(root) {
-      root.querySelectorAll("img[data-file]").forEach((img) => {
-        img.onerror = () => {
-          img.onerror = null;
-          img.src = fallbackPic(img.dataset.file);
-        };
-      });
+    function openTgChat(text) {
+      hitCounter("tg");
+      const url = "https:" + SLASH + SLASH + "t.me" + SLASH + TG_MANAGER + "?text=" + encodeURIComponent(text);
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(url);
+      } else {
+        window.location.href = url;
+      }
     }
+
+    function calcDiscount(p) {
+      if (!p.oldPrice || p.oldPrice <= p.price) return 0;
+      return Math.round((1 - p.price / p.oldPrice) * 100);
+    }
+
+    function toggleFav(id, ev) {
+      ev.stopPropagation();
+      const idx = favs.indexOf(id);
+      if (idx === -1) favs.push(id); else favs.splice(idx, 1);
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {}
+      renderCatalog();
+    }
+
+    function selectTab(tab, btn) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderCats();
+      renderCatalog();
+    }
+
+    function selectCat(c) {
+      activeCat = c;
+      renderCats();
+      renderCatalog();
+    }
+
+    function toggleOnlyStock() {
+      onlyStock = !onlyStock;
+      document.getElementById("stock-toggle").classList.toggle("active", onlyStock);
+      renderCatalog();
+    }
+
+    function onSearchInput() {
+      const val = document.getElementById("search-input").value;
+      document.getElementById("clear-btn").classList.toggle("hidden", !val);
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("clear-btn").classList.add("hidden");
+      renderCatalog();
+    }
+
     function renderCats() {
-      const vis = tab === "home" || tab === "catalog";
-      $("searchWrap").classList.toggle("hidden", tab === "info");
-      $("catsNav").classList.toggle("hidden", !vis);
-      if (!vis) return;
-      $("catsNav").innerHTML = CATS.map((c) =>
-        "<button type='button' class='cat" + (c === cat ? " active" : "") + "' data-c='" + c + "'>" + c + "</button>"
-      ).join("");
-      $("catsNav").querySelectorAll("[data-c]").forEach((b) => {
-        b.onclick = () => {
-          cat = b.dataset.c;
-          renderCats();
-          render();
-        };
-      });
+      const show = activeTab === "home" || activeTab === "catalog";
+      document.getElementById("cats-bar").style.display = show ? "flex" : "none";
+      document.getElementById("toolbar").style.display = show ? "flex" : "none";
+      document.getElementById("search-box").style.display = activeTab === "info" ? "none" : "block";
+      if (!show) return;
+      document.getElementById("cats-bar").innerHTML = CATS.map(function (c) {
+        return "<button type='button' class='cat" + (c === activeCat ? " active" : "") + "' onclick=\"selectCat('" + c + "')\">" + c + "</button>";
+      }).join("");
     }
+    function renderCatalog() {
+      document.getElementById("fav-tab-btn").innerText = favs.length ? "Избранное (" + favs.length + ")" : "Избранное";
+      const info = document.getElementById("info-box");
+      const catEl = document.getElementById("catalog");
+      const hitEl = document.getElementById("hit-box");
 
-    function renderInfo() {
-      $("main").innerHTML =
-        "<section class='card-box' style='padding:16px;'>" +
-          "<div style='font-size:12px;font-weight:700;color:#10B981;'>★ 5.0 на Авито</div>" +
-          "<h2 style='margin:6px 0 8px;font-size:18px;'>Доставка и оплата</h2>" +
-          "<p style='margin:0 0 14px;font-size:13px;line-height:1.45;color:#6B7280;'>Розница в наличии отправляется из Кирова через Авито Доставку. Оптовые позиции отправляем по России и СНГ.</p>" +
-          "<div style='display:flex;flex-direction:column;gap:8px;'>" +
-            "<button id='iAvito' type='button' class='btn-green'>Профиль на Авито</button>" +
-            "<button id='iTg' type='button' class='btn-dark'>Написать менеджеру в ТГ</button>" +
-          "</div>" +
-        "</section>";
-      $("iAvito").onclick = () => openUrl(AVITO_URL);
-      $("iTg").onclick = () => openChat("Привет! Вопрос по заказу в KMK Store");
-    }
-    function render() {
-      document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-      if (tab === "info") {
-        renderInfo();
+      if (activeTab === "info") {
+        info.style.display = "block";
+        catEl.innerHTML = "";
+        hitEl.innerHTML = "";
         return;
       }
+      info.style.display = "none";
 
-      const q = query.trim().toLowerCase();
-      const list = PRODUCTS.filter((p) =>
-        (tab !== "favorites" || favs.includes(p.id)) &&
-        (tab === "favorites" || cat === "Все" || p.cat === cat) &&
-        (!q || p.title.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
-      );
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const sort = document.getElementById("sort-select").value;
+      let list = PRODUCTS.filter(function (p) {
+        if (activeTab === "fav" && favs.indexOf(p.id) === -1) return false;
+        if (activeTab !== "fav" && activeCat !== "Все" && p.cat !== activeCat) return false;
+        if (onlyStock && !p.inStock) return false;
+        if (q && p.title.toLowerCase().indexOf(q) === -1 && p.cat.toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
 
-      const hit = PRODUCTS.find((p) => p.hit);
-      const hitHtml = hit && tab === "home" && cat === "Все" && !q
-        ? "<section class='card-box hit' data-id='" + hit.id + "'>" +
-            "<div class='hit-img'><img src='" + hit.imgs[0] + "' data-file='" + hit.imgs[0] + "' alt='" + hit.title + "' /></div>" +
-            "<div class='hit-info'><div><span class='hit-badge'>" + hit.dealTag + "</span><h2 class='hit-title'>" + hit.title + "</h2><div class='hit-price'>" + rub(hit.price) + "</div></div><button type='button' class='btn-green'>Смотреть</button></div>" +
-          "</section>"
-        : "";
+      if (sort === "price_asc") list.sort(function (a, b) { return a.price - b.price; });
+      if (sort === "price_desc") list.sort(function (a, b) { return b.price - a.price; });
+      if (sort === "discount") list.sort(function (a, b) { return calcDiscount(b) - calcDiscount(a); });
+
+      const hit = PRODUCTS.find(function (p) { return p.hit; });
+      if (hit && activeTab === "home" && activeCat === "Все" && !onlyStock && !q && sort === "default") {
+        const hd = calcDiscount(hit);
+        hitEl.innerHTML =
+          "<div class='hit' onclick='openProduct(" + hit.id + ")'>" +
+            "<div class='hit-img'><img src='" + hit.imgs[0] + "' alt='" + hit.title + "' />" +
+              (hd ? "<span class='disc-badge' style='top:8px;'>-" + hd + "%</span>" : "") +
+            "</div>" +
+            "<div class='hit-info'><div><span class='hit-badge'>" + hit.dealTag + "</span><div class='hit-title'>" + hit.title + "</div>" +
+              "<div class='price-row'><span class='hit-price'>" + hit.price.toLocaleString("ru-RU") + " ₽</span>" +
+              (hit.oldPrice ? "<span class='old-price'>" + hit.oldPrice.toLocaleString("ru-RU") + " ₽</span>" : "") + "</div>" +
+            "</div><button type='button' class='btn-green'>Смотреть</button></div>" +
+          "</div>";
+      } else {
+        hitEl.innerHTML = "";
+      }
 
       if (!list.length) {
-        $("main").innerHTML = hitHtml + "<div class='card-box' style='padding:24px;text-align:center;color:#6B7280;font-size:14px;'>В этой категории пока нет товаров</div>";
-        bindImgFallback($("main"));
+        catEl.innerHTML = "<div class='info-card' style='grid-column:1/-1;text-align:center;color:#6B7280;'>По вашему запросу ничего не найдено</div>";
         return;
       }
 
-      $("main").innerHTML = hitHtml + "<section class='grid'>" + list.map((p) => {
-        const f = favs.includes(p.id);
-        return "<article class='item" + (p.featured ? " featured" : "") + "' data-id='" + p.id + "'>" +
-          "<div class='item-media'>" +
-            "<img src='" + p.imgs[0] + "' data-file='" + p.imgs[0] + "' alt='" + p.title + "' />" +
-            "<span class='st" + (p.status === "pre" ? " pre" : "") + "'>" + (p.status === "in" ? "В наличии" : "Только опт") + "</span>" +
-            "<span class='avito-chip'>" + p.dealTag + "</span>" +
-            "<button type='button' class='fav" + (f ? " on" : "") + "' data-f='" + p.id + "'>" + (f ? "♥" : "♡") + "</button>" +
-          "</div>" +
-          "<div class='item-price'>" + rub(p.price) + (p.priceNote ? " <span style='font-size:10px;font-weight:600;color:#6B7280;'>/ шт</span>" : "") + "</div>" +
-          "<div class='item-title'>" + p.title + "</div>" +
-          "<div class='item-sizes'>Размеры: " + p.sizes.join(", ") + "</div>" +
-        "</article>";
-      }).join("") + "</section>";
+      catEl.innerHTML = list.map(function (p) {
+        const on = favs.indexOf(p.id) !== -1;
+        const disc = calcDiscount(p);
+        const pair = p.pairId ? PRODUCTS.find(function (x) { return x.id === p.pairId; }) : null;
+        const swatches = pair
+          ? "<div class='swatches' onclick='event.stopPropagation()'>" +
+              "<button type='button' class='swatch active' style='background:" + (p.colorHex || "#111827") + ";' title='Текущий цвет'></button>" +
+              "<button type='button' class='swatch' style='background:" + (pair.colorHex || "#E5E7EB") + ";' title='Другой цвет' onclick='openProduct(" + pair.id + ")'></button>" +
+            "</div>"
+          : "";
 
-      bindImgFallback($("main"));
-      $("main").querySelectorAll("[data-id]").forEach((el) => { el.onclick = () => openSheet(el.dataset.id); });
-      $("main").querySelectorAll("[data-f]").forEach((b) => {
-        b.onclick = (e) => {
-          e.stopPropagation();
-          const i = favs.indexOf(b.dataset.f);
-          if (i < 0) favs.push(b.dataset.f); else favs.splice(i, 1);
-          try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (err) {}
-          syncFav();
-          render();
-        };
+        return "<div class='card" + (p.featured ? " featured" : "") + "' onclick='openProduct(" + p.id + ")'>" +
+          "<div class='card-media'>" +
+            "<img src='" + p.imgs[0] + "' alt='" + p.title + "' />" +
+            "<span class='st" + (p.inStock ? "" : " opt") + "'>" + (p.inStock ? "В наличии" : "Только опт") + "</span>" +
+            (disc ? "<span class='disc-badge'>-" + disc + "%</span>" : "") +
+            "<span class='avito-chip'>" + p.dealTag + "</span>" +
+            "<button type='button' class='fav-btn" + (on ? " on" : "") + "' onclick='toggleFav(" + p.id + ", event)'>" + (on ? "♥" : "♡") + "</button>" +
+          "</div>" +
+          "<div class='price-row'><span class='price'>" + p.price.toLocaleString("ru-RU") + " ₽</span>" +
+            (p.oldPrice ? "<span class='old-price'>" + p.oldPrice.toLocaleString("ru-RU") + " ₽</span>" : "") +
+            (p.priceNote ? "<span style='font-size:10px;font-weight:600;color:#6B7280;'>" + p.priceNote + "</span>" : "") +
+          "</div>" +
+          "<div class='title'>" + p.title + "</div>" +
+          swatches +
+          "<div class='sizes-line'>Размеры: " + p.sizes.join(", ") + "</div>" +
+        "</div>";
+      }).join("");
+    }
+
+    function pickSize(sz) {
+      selectedSize = sz;
+      drawSheet();
+    }
+
+    function toggleMeasures() {
+      showMeasures = !showMeasures;
+      drawSheet();
+    }
+
+    function openProduct(id) {
+      const p = PRODUCTS.find(function (x) { return x.id === id; });
+      if (!p) return;
+      currentProduct = p;
+      selectedSize = p.sizes[0];
+      showMeasures = false;
+      drawSheet();
+      openModal("product-modal");
+    }
+
+    function drawSheet() {
+      const p = currentProduct;
+      if (!p) return;
+      const disc = calcDiscount(p);
+      const pair = p.pairId ? PRODUCTS.find(function (x) { return x.id === p.pairId; }) : null;
+      const photos = p.imgs.map(function (src) { return "<img src='" + src + "' alt='" + p.title + "' />"; }).join("");
+      const sizes = p.sizes.map(function (s) {
+        return "<button type='button' class='sz" + (s === selectedSize ? " active" : "") + "' onclick=\"pickSize('" + s + "')\">" + s + "</button>";
+      }).join("");
+      const ms = p.m && p.m[selectedSize] ? p.m[selectedSize] : null;
+      const isPants = p.cat === "Штаны";
+      const mHtml = showMeasures && ms
+        ? "<div class='measures'><div><div style='color:#6B7280;'>" + (isPants ? "Длина" : "Спина") + "</div><b>" + ms[0] + "</b></div>" +
+          "<div><div style='color:#6B7280;'>" + (isPants ? "Пояс" : "Грудь") + "</div><b>" + ms[1] + "</b></div>" +
+          "<div><div style='color:#6B7280;'>" + (isPants ? "Выход" : "Рукав") + "</div><b>" + ms[2] + "</b></div></div>"
+        : "";
+      const revs = (p.reviews || []).map(function (r) {
+        return "<div class='rev'><b>" + r.name + " · 5.0</b><div>" + r.text + "</div></div>";
+      }).join("");
+
+      document.getElementById("sheet-content").innerHTML =
+        "<div class='gallery'>" + photos + "</div>" +
+        "<div style='margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;'>" +
+          "<span style='font-size:11px;font-weight:700;color:#10B981;'>" + p.dealTag + " · " + (p.inStock ? "В наличии" : "Только оптом · РФ и СНГ") + "</span>" +
+          (disc ? "<span style='font-size:10px;font-weight:800;background:#EF4444;color:#fff;padding:2px 7px;border-radius:999px;'>-" + disc + "%</span>" : "") +
+        "</div>" +
+        "<h2 style='margin:6px 0 4px;font-size:19px;'>" + p.title + "</h2>" +
+        "<div class='price-row' style='margin-bottom:8px;'><span style='font-size:21px;font-weight:800;'>" + p.price.toLocaleString("ru-RU") + " ₽</span>" +
+          (p.oldPrice ? "<span class='old-price' style='font-size:14px;'>" + p.oldPrice.toLocaleString("ru-RU") + " ₽</span>" : "") +
+          (p.priceNote ? "<span style='font-size:12px;color:#6B7280;'>" + p.priceNote + "</span>" : "") +
+        "</div>" +
+        (p.stockNote ? "<div style='font-size:12px;font-weight:600;color:#111827;margin-bottom:10px;'>• " + p.stockNote + "</div>" : "") +
+        (pair ? "<div style='margin-bottom:10px;'><button type='button' class='btn-soft' onclick='openProduct(" + pair.id + ")'>Переключить цвет: " + pair.title + "</button></div>" : "") +
+        "<div style='display:flex;justify-content:space-between;align-items:center;font-size:12px;'><b>Размер (листайте фото вбок)</b>" +
+          (ms ? "<button type='button' style='color:#10B981;font-weight:600;text-decoration:underline;' onclick='toggleMeasures()'>Таблица замеров</button>" : "") +
+        "</div>" +
+        "<div class='sz-row'>" + sizes + "</div>" + mHtml +
+        "<p style='margin:0 0 12px;font-size:13px;line-height:1.45;color:#6B7280;'>" + p.desc + "</p>" +
+        "<div style='display:flex;flex-direction:column;gap:8px;margin-bottom:14px;'>" +
+          "<button type='button' class='btn-green' onclick='openAvito()'>Заказать через Авито Доставку</button>" +
+          "<button type='button' class='btn-dark' onclick=\"openTgChat('Привет! Хочу заказать " + p.title + ", размер ' + selectedSize)\">Написать менеджеру @kmk_43k</button>" +
+          "<button type='button' class='btn-soft' onclick=\"openTgChat('Привет! Хочу договориться о личной встрече: " + p.title + ", размер ' + selectedSize)\">Личная встреча</button>" +
+        "</div>" +
+        (revs ? "<div style='font-size:13px;font-weight:700;margin-bottom:6px;'>Отзывы покупателей</div>" + revs : "");
+    }
+    let adminTab = "stats";
+    let uploadedImgs = [];
+
+    function openAdmin() {
+      const ok = sessionStorage.getItem("kmk_adm_ok") === "1";
+      if (!ok) {
+        document.getElementById("admin-body").innerHTML =
+          "<h2 style='margin:4px 0 8px;font-size:18px;'>Вход в панель KMK Store</h2>" +
+          "<p style='margin:0 0 12px;font-size:13px;color:#6B7280;'>Введите пароль администратора для доступа к аналитике, учёту продаж и редактору товаров.</p>" +
+          "<input id='adm-pass-in' class='adm-field' type='password' placeholder='Пароль администратора' />" +
+          "<button type='button' class='btn-green' onclick='checkAdminPass()'>Войти</button>";
+        openModal("admin-modal");
+        return;
+      }
+      renderAdmin();
+      openModal("admin-modal");
+    }
+
+    function checkAdminPass() {
+      const val = document.getElementById("adm-pass-in").value.trim();
+      if (val === ADMIN_PASS) {
+        sessionStorage.setItem("kmk_adm_ok", "1");
+        renderAdmin();
+      } else {
+        alert("Неверный пароль");
+      }
+    }
+
+    function setAdminTab(t) {
+      adminTab = t;
+      renderAdmin();
+    }
+
+    function loadStats() {
+      ["visits", "avito", "tg"].forEach(function (m) {
+        fetch(COUNTER_BASE + SLASH + m)
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            const el = document.getElementById("st-" + m);
+            if (el) el.innerText = d && typeof d.count === "number" ? d.count : 0;
+          })
+          .catch(function () {});
       });
     }
-    function drawSheet() {
-      const ms = cur.m[curSize];
-      const isPants = cur.cat === "Штаны";
-      const reviewsHtml = cur.reviews && cur.reviews.length
-        ? "<div class='reviews-block'><div style='font-size:13px;font-weight:700;margin-bottom:8px;'>Отзывы покупателей</div>" +
-            cur.reviews.map((r) => "<div class='review-item'><div class='review-head'><span>" + r.name + "</span><span style='color:#10B981;font-size:11px;'>Оценка " + r.rate + "</span></div><div>" + r.text + "</div></div>").join("") +
-          "</div>"
-        : "";
 
-      $("sheetBody").innerHTML =
-        "<div class='gallery'><img src='" + cur.imgs[curImg] + "' data-file='" + cur.imgs[curImg] + "' alt='" + cur.title + "' />" +
-        (cur.imgs.length > 1 ? "<div class='dots'>" + cur.imgs.map((_, i) => "<button type='button' class='dot" + (i === curImg ? " active" : "") + "' data-i='" + i + "'></button>").join("") + "</div>" : "") +
-        "</div>" +
-        "<div style='margin-top:12px;display:flex;gap:8px;align-items:center;'>" +
-          "<span style='font-size:11px;font-weight:700;color:" + (cur.status === "in" ? "#10B981" : "#111827") + ";'>" + (cur.status === "in" ? "В наличии в Кирове" : "Только оптом · РФ и СНГ") + "</span>" +
-          "<span style='font-size:10px;font-weight:700;background:#F5F5F7;padding:2px 8px;border-radius:999px;'>" + cur.dealTag + "</span>" +
-        "</div>" +
-        "<h2 style='margin:6px 0 4px;font-size:19px;'>" + cur.title + "</h2>" +
-        "<div style='font-size:22px;font-weight:800;'>" + rub(cur.price) + (cur.priceNote ? " <span style='font-size:12px;font-weight:600;color:#6B7280;'>" + cur.priceNote + "</span>" : "") + "</div>" +
-        "<div style='margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;'><strong>Размер</strong><button id='mBtn' type='button' style='font-size:12px;font-weight:600;color:#10B981;text-decoration:underline;'>Таблица замеров</button></div>" +
-        "<div class='sizes'>" + cur.sizes.map((s) => "<button type='button' class='sz" + (s === curSize ? " active" : "") + "' data-s='" + s + "'>" + s + "</button>").join("") + "</div>" +
-        (showM && ms ? "<div class='measures'><div><div style='color:#6B7280;'>" + (isPants ? "Длина" : "Спина") + "</div><strong>" + ms[0] + "</strong></div><div><div style='color:#6B7280;'>" + (isPants ? "Пояс" : "Грудь") + "</div><strong>" + ms[1] + "</strong></div><div><div style='color:#6B7280;'>" + (isPants ? "Выход" : "Рукав") + "</div><strong>" + ms[2] + "</strong></div></div>" : "") +
-        "<p style='margin:14px 0 0;font-size:13px;line-height:1.45;color:#6B7280;'>" + cur.desc + "</p>" +
-        reviewsHtml;
-
-      bindImgFallback($("sheetBody"));
-      $("sheetBody").querySelectorAll("[data-i]").forEach((b) => { b.onclick = () => { curImg = Number(b.dataset.i); drawSheet(); }; });
-      $("sheetBody").querySelectorAll("[data-s]").forEach((b) => { b.onclick = () => { curSize = b.dataset.s; drawSheet(); }; });
-      $("mBtn").onclick = () => { showM = !showM; drawSheet(); };
-    }
-    function openSheet(id) {
-      cur = PRODUCTS.find((p) => p.id === id);
-      if (!cur) return;
-      curSize = cur.sizes[0];
-      curImg = 0;
-      showM = false;
-      drawSheet();
-      $("productModal").classList.remove("hidden");
+    function getSales() {
+      try { return JSON.parse(localStorage.getItem(SALES_KEY) || "[]"); }
+      catch (e) { return []; }
     }
 
-    $("closeSheet").onclick = () => $("productModal").classList.add("hidden");
-    $("productModal").onclick = (e) => {
-      if (e.target.id === "productModal") $("productModal").classList.add("hidden");
-    };
-    $("buyAvito").onclick = () => openUrl(AVITO_URL);
-    $("buyTg").onclick = () => cur && openChat("Привет! Хочу заказать " + cur.title + ", размер " + curSize);
+    function addSale() {
+      const item = document.getElementById("sl-item").value.trim();
+      const buy = Number(document.getElementById("sl-buy").value || 0);
+      const sell = Number(document.getElementById("sl-sell").value || 0);
+      const seller = document.getElementById("sl-seller").value.trim() || "Кирилл";
+      if (!item || !sell) { alert("Укажи название товара и цену продажи"); return; }
+      const sales = getSales();
+      const dt = new Date().toLocaleDateString("ru-RU");
+      sales.unshift({ date: dt, seller: seller, item: item, buy: buy, sell: sell, profit: sell - buy });
+      localStorage.setItem(SALES_KEY, JSON.stringify(sales));
+      renderAdmin();
+    }
 
-    $("avitoBtn").onclick = () => $("avitoModal").classList.remove("hidden");
-    $("closeAvito").onclick = () => $("avitoModal").classList.add("hidden");
-    $("avitoModal").onclick = (e) => {
-      if (e.target.id === "avitoModal") $("avitoModal").classList.add("hidden");
-    };
-    $("openAvito").onclick = () => openUrl(AVITO_URL);
-    $("openTgInfo").onclick = () => openChat("Привет! Хочу уточнить наличие в KMK Store");
+    function delSale(idx) {
+      const sales = getSales();
+      sales.splice(idx, 1);
+      localStorage.setItem(SALES_KEY, JSON.stringify(sales));
+      renderAdmin();
+    }
 
-    $("searchInput").oninput = (e) => {
-      query = e.target.value;
-      $("clearBtn").classList.toggle("hidden", !query);
-      render();
-    };
-    $("clearBtn").onclick = () => {
-      query = "";
-      $("searchInput").value = "";
-      $("clearBtn").classList.add("hidden");
-      render();
-    };
+    function exportSalesCsv() {
+      const sales = getSales();
+      let csv = "\uFEFFДата;Продавец;Товар;Закупка (опт);Продажа;Чистая прибыль\n";
+      sales.forEach(function (s) {
+        csv += [s.date, s.seller, s.item, s.buy, s.sell, s.profit].join(";") + "\n";
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "KMK_Store_Sales.csv";
+      a.click();
+    }
+    function handlePhotos(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      uploadedImgs = [];
+      let done = 0;
+      files.forEach(function (file) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const maxW = 900;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const c = document.createElement("canvas");
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            uploadedImgs.push(c.toDataURL("image/jpeg", 0.82));
+            done++;
+            if (done === files.length) {
+              const st = document.getElementById("adm-photo-st");
+              if (st) st.innerText = "Готово фото: " + uploadedImgs.length + " шт. (сжаты)";
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
 
-    document.querySelectorAll(".tab").forEach((b) => {
-      b.onclick = () => {
-        tab = b.dataset.tab;
-        renderCats();
-        render();
-      };
-    });
+    function addProductFromAdmin() {
+      const title = document.getElementById("ap-title").value.trim();
+      const cat = document.getElementById("ap-cat").value;
+      const price = Number(document.getElementById("ap-price").value || 0);
+      const oldPrice = Number(document.getElementById("ap-old").value || 0);
+      const sizesRaw = document.getElementById("ap-sizes").value.trim() || "M, L";
+      const stockNote = document.getElementById("ap-stock").value.trim();
+      const desc = document.getElementById("ap-desc").value.trim() || "Отличное качество, проверка перед отправкой.";
+      const inStock = document.getElementById("ap-instock").checked;
+      const featured = document.getElementById("ap-feat").checked;
+      const revName = document.getElementById("ap-rname").value.trim();
+      const revText = document.getElementById("ap-rtext").value.trim();
+      const manualImgs = document.getElementById("ap-imgs").value.trim();
 
-    syncFav();
+      if (!title || !price) { alert("Укажи название и цену товара"); return; }
+      const imgs = uploadedImgs.length
+        ? uploadedImgs.slice()
+        : (manualImgs ? manualImgs.split(",").map(function (s) { return s.trim(); }).filter(Boolean) : ["0o.jpg"]);
+
+      const nextId = PRODUCTS.reduce(function (m, x) { return Math.max(m, x.id); }, 0) + 1;
+      PRODUCTS.unshift({
+        id: nextId,
+        title: title,
+        cat: cat,
+        price: price,
+        oldPrice: oldPrice > price ? oldPrice : 0,
+        priceNote: inStock ? "" : "опт за шт",
+        stockNote: stockNote,
+        inStock: inStock,
+        dealTag: inStock ? "Авито Доставка" : "Авито / Опт",
+        hit: featured,
+        featured: featured,
+        colorHex: "#111827",
+        pairId: null,
+        sizes: sizesRaw.split(",").map(function (s) { return s.trim(); }).filter(Boolean),
+        m: {},
+        imgs: imgs,
+        desc: desc,
+        reviews: revName && revText ? [{ name: revName, text: revText }] : []
+      });
+
+      uploadedImgs = [];
+      localStorage.setItem(PRODUCTS_KEY, JSON.stringify(PRODUCTS));
+      renderCatalog();
+      renderAdmin();
+    }
+
+    function delProduct(id) {
+      PRODUCTS = PRODUCTS.filter(function (p) { return p.id !== id; });
+      localStorage.setItem(PRODUCTS_KEY, JSON.stringify(PRODUCTS));
+      renderCatalog();
+      renderAdmin();
+    }
+
+    function downloadUpdatedHtml() {
+      const full = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const marker = "const DEFAULT_PRODUCTS = ";
+      const start = full.indexOf(marker);
+      const end = full.indexOf(";\n\n    const PRODUCTS_KEY", start);
+      const patched = start !== -1 && end !== -1
+        ? full.slice(0, start + marker.length) + JSON.stringify(PRODUCTS, null, 2) + full.slice(end)
+        : full;
+      const blob = new Blob([patched], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    function renderAdmin() {
+      const tabsHtml =
+        "<h2 style='margin:4px 0 4px;font-size:18px;'>Панель управления KMK</h2>" +
+        "<div class='adm-tabs'>" +
+          "<button type='button' class='adm-tab" + (adminTab === "stats" ? " active" : "") + "' onclick=\"setAdminTab('stats')\">Переходы</button>" +
+          "<button type='button' class='adm-tab" + (adminTab === "sales" ? " active" : "") + "' onclick=\"setAdminTab('sales')\">Учёт продаж</button>" +
+          "<button type='button' class='adm-tab" + (adminTab === "items" ? " active" : "") + "' onclick=\"setAdminTab('items')\">Товары</button>" +
+        "</div>";
+
+      if (adminTab === "stats") {
+        document.getElementById("admin-body").innerHTML =
+          tabsHtml +
+          "<div class='stat-grid'>" +
+            "<div class='stat-card'><div class='stat-val' id='st-visits'>...</div><div class='stat-lbl'>Открытий сайта</div></div>" +
+            "<div class='stat-card'><div class='stat-val' id='st-avito' style='color:#10B981;'>...</div><div class='stat-lbl'>Кликов на Авито</div></div>" +
+            "<div class='stat-card'><div class='stat-val' id='st-tg'>...</div><div class='stat-lbl'>Кликов в ТГ</div></div>" +
+          "</div>" +
+          "<p style='margin:0;font-size:12px;line-height:1.45;color:#6B7280;'>Счётчик учитывает переходы всех посетителей с любых устройств. Чтобы открыть эту панель в любой момент, добавь <b>?admin=1</b> в конец ссылки сайта.</p>";
+        loadStats();
+        return;
+      }
+
+      if (adminTab === "sales") {
+        const sales = getSales();
+        const totalSell = sales.reduce(function (s, x) { return s + x.sell; }, 0);
+        const totalProfit = sales.reduce(function (s, x) { return s + x.profit; }, 0);
+        const rows = sales.map(function (s, i) {
+          return "<div class='sale-row'><div style='display:flex;justify-content:space-between;'><b>" + s.item + " (" + s.seller + ")</b><button type='button' style='color:#EF4444;font-weight:700;' onclick='delSale(" + i + ")'>✕</button></div>" +
+            "<div style='color:#6B7280;margin-top:2px;'>" + s.date + " · Опт: " + s.buy + " ₽ → Продажа: " + s.sell + " ₽ · <b style='color:#10B981;'>Прибыль: " + s.profit + " ₽</b></div></div>";
+        }).join("");
+
+        document.getElementById("admin-body").innerHTML =
+          tabsHtml +
+          "<div class='stat-grid' style='grid-template-columns:1fr 1fr;'>" +
+            "<div class='stat-card'><div class='stat-val'>" + totalSell.toLocaleString("ru-RU") + " ₽</div><div class='stat-lbl'>Общая выручка</div></div>" +
+            "<div class='stat-card'><div class='stat-val' style='color:#10B981;'>" + totalProfit.toLocaleString("ru-RU") + " ₽</div><div class='stat-lbl'>Чистая прибыль</div></div>" +
+          "</div>" +
+          "<input id='sl-item' class='adm-field' placeholder='Что продано (например: Бомбер XL)' />" +
+          "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>" +
+            "<input id='sl-buy' class='adm-field' type='number' placeholder='Закупка опт (₽)' />" +
+            "<input id='sl-sell' class='adm-field' type='number' placeholder='Цена продажи (₽)' />" +
+          "</div>" +
+          "<input id='sl-seller' class='adm-field' value='Кирилл' placeholder='Кто продал' />" +
+          "<button type='button' class='btn-green' style='margin-bottom:8px;' onclick='addSale()'>Записать сделку</button>" +
+          "<button type='button' class='btn-dark' style='margin-bottom:12px;' onclick='exportSalesCsv()'>Скачать Excel-таблицу (.csv)</button>" +
+          (rows || "<div style='font-size:12px;color:#6B7280;text-align:center;'>Записей о продажах пока нет</div>");
+        return;
+      }
+
+      const opts = CATS.filter(function (c) { return c !== "Все"; }).map(function (c) {
+        return "<option value='" + c + "'>" + c + "</option>";
+      }).join("");
+      const curList = PRODUCTS.map(function (p) {
+        return "<div class='sale-row' style='display:flex;justify-content:space-between;align-items:center;'><span><b>" + p.title + "</b> · " + p.price + " ₽</span><button type='button' style='color:#EF4444;font-weight:700;' onclick='delProduct(" + p.id + ")'>Удалить</button></div>";
+      }).join("");
+
+      document.getElementById("admin-body").innerHTML =
+        tabsHtml +
+        "<input id='ap-title' class='adm-field' placeholder='Название товара' />" +
+        "<select id='ap-cat' class='adm-field'>" + opts + "</select>" +
+        "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>" +
+          "<input id='ap-price' class='adm-field' type='number' placeholder='Цена сейчас (₽)' />" +
+          "<input id='ap-old' class='adm-field' type='number' placeholder='Старая цена (₽)' />" +
+        "</div>" +
+        "<input id='ap-sizes' class='adm-field' placeholder='Размеры (например: S, M, L)' />" +
+        "<input id='ap-stock' class='adm-field' placeholder='Подпись остатка (например: Осталось 2 шт.)' />" +
+        "<input id='ap-imgs' class='adm-field' placeholder='Имена фото на GitHub (например: 0a.jpg, 1a.jpg)' />" +
+        "<label class='btn-soft' style='display:block;text-align:center;margin-bottom:6px;cursor:pointer;'>Выбрать фото с телефона (сжать автоматически)<input type='file' accept='image/*' multiple style='display:none;' onchange='handlePhotos(this)' /></label>" +
+        "<div id='adm-photo-st' style='font-size:11px;color:#10B981;margin-bottom:8px;'></div>" +
+        "<textarea id='ap-desc' class='adm-field' rows='2' placeholder='Описание товара (без смайликов)'></textarea>" +
+        "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>" +
+          "<input id='ap-rname' class='adm-field' placeholder='Имя в отзыве' />" +
+          "<input id='ap-rtext' class='adm-field' placeholder='Текст отзыва' />" +
+        "</div>" +
+        "<div style='display:flex;gap:14px;font-size:12px;margin-bottom:10px;'>" +
+          "<label><input id='ap-instock' type='checkbox' checked /> В наличии</label>" +
+          "<label><input id='ap-feat' type='checkbox' /> Выделить карточку</label>" +
+        "</div>" +
+        "<button type='button' class='btn-green' style='margin-bottom:8px;' onclick='addProductFromAdmin()'>Добавить товар на витрину</button>" +
+        "<button type='button' class='btn-dark' style='margin-bottom:12px;' onclick='downloadUpdatedHtml()'>Скачать готовый index.html для GitHub</button>" +
+        "<div style='font-size:12px;font-weight:700;margin-bottom:6px;'>Текущие товары (" + PRODUCTS.length + ")</div>" + curList;
+    }
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+    hitCounter("visits");
     renderCats();
-    render();
+    renderCatalog();
+    if (window.location.search.indexOf("admin=1") !== -1) {
+      openAdmin();
+    }
   </script>
 </body>
 </html>
