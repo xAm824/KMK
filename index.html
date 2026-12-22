@@ -665,18 +665,35 @@
       catch (e) { return []; }
     }
 
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbx-6WEqaGt-EQdT2Vd8qSFLrxUQH6oIYwvTTeTjsTvoDHteEHd8GB78Hfurj7u-gQIsHw/exec";
+
     function addSale() {
       const item = document.getElementById("sl-item").value.trim();
       const buy = Number(document.getElementById("sl-buy").value || 0);
       const sell = Number(document.getElementById("sl-sell").value || 0);
       const seller = document.getElementById("sl-seller").value.trim() || "Кирилл";
       if (!item || !sell) { alert("Укажи название товара и цену продажи"); return; }
-      const sales = getSales();
+
       const dt = new Date().toLocaleDateString("ru-RU");
-      sales.unshift({ date: dt, seller: seller, item: item, buy: buy, sell: sell, profit: sell - buy });
+      const saleObj = { date: dt, seller: seller, item: item, buy: buy, sell: sell, profit: sell - buy };
+
+      const sales = getSales();
+      sales.unshift(saleObj);
       localStorage.setItem(SALES_KEY, JSON.stringify(sales));
+
+      if (GOOGLE_SHEET_URL) {
+        fetch(GOOGLE_SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(saleObj)
+        }).catch(function () {});
+      }
+
+      alert("Сделка записана и отправлена в Google Таблицу!");
       renderAdmin();
     }
+
 
     function delSale(idx) {
       const sales = getSales();
