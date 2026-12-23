@@ -802,19 +802,89 @@
       renderAdmin();
     }
 
-    function downloadUpdatedHtml() {
+        function buildCleanHtml() {
+      const adm = document.getElementById("admin-modal");
+      const prod = document.getElementById("product-modal");
+      const avito = document.getElementById("avito-modal");
+      const prevAdm = adm ? adm.style.display : "";
+      const prevProd = prod ? prod.style.display : "";
+      const prevAvito = avito ? avito.style.display : "";
+      if (adm) adm.style.display = "none";
+      if (prod) prod.style.display = "none";
+      if (avito) avito.style.display = "none";
+
       const full = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+      if (adm) adm.style.display = prevAdm;
+      if (prod) prod.style.display = prevProd;
+      if (avito) avito.style.display = prevAvito;
+
       const marker = "const DEFAULT_PRODUCTS = ";
       const start = full.indexOf(marker);
       const end = full.indexOf(";\n\n    const PRODUCTS_KEY", start);
-      const patched = start !== -1 && end !== -1
+      return start !== -1 && end !== -1
         ? full.slice(0, start + marker.length) + JSON.stringify(PRODUCTS, null, 2) + full.slice(end)
         : full;
+    }
+
+    function downloadUpdatedHtml() {
+      const patched = buildCleanHtml();
       const blob = new Blob([patched], { type: "text/html;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "index.html";
       a.click();
+    }
+
+    async function publishToGithub() {
+      let token = localStorage.getItem("kmk_gh_token") || "";
+      if (!token) {
+        token = (prompt("Вставь свой GitHub Token (ghp_...):") || "").trim();
+        if (!token) return;
+        localStorage.setItem("kmk_gh_token", token);
+      }
+
+      const btn = document.getElementById("gh-pub-btn");
+      if (btn) { btn.disabled = true; btn.innerText = "Публикуем на сайт..."; }
+
+      try {
+        const api = "https:" + SLASH + SLASH + "api.github.com" + SLASH + "repos" + SLASH + "xAm824" + SLASH + "KMK" + SLASH + "contents" + SLASH + "index.html";
+        const headers = {
+          "Authorization": "token " + token,
+          "Accept": "application/vnd.github.v3+json",
+          "Content-Type": "application/json"
+        };
+
+        const getRes = await fetch(api + "?t=" + Date.now(), { headers: headers });
+        if (!getRes.ok) {
+          localStorage.removeItem("kmk_gh_token");
+          throw new Error("Неверный токен или нет доступа (код " + getRes.status + ")");
+        }
+        const fileData = await getRes.json();
+
+        const htmlText = buildCleanHtml();
+        const bytes = new TextEncoder().encode(htmlText);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        const b64 = btoa(bin);
+
+        const putRes = await fetch(api, {
+          method: "PUT",
+          headers: headers,
+          body: JSON.stringify({
+            message: "Обновление витрины через админ-панель",
+            content: b64,
+            sha: fileData.sha
+          })
+        });
+
+        if (!putRes.ok) throw new Error("Ошибка записи на GitHub (" + putRes.status + ")");
+        alert("Готово! Товар опубликован и через 30–60 секунд появится у всех покупателей.");
+      } catch (err) {
+        alert("Ошибка: " + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = "Опубликовать для всех (GitHub)"; }
+      }
     }
 
     function renderAdmin() {
@@ -896,7 +966,7 @@
           "<label><input id='ap-feat' type='checkbox' /> Выделить карточку</label>" +
         "</div>" +
         "<button type='button' class='btn-green' style='margin-bottom:8px;' onclick='addProductFromAdmin()'>Добавить товар на витрину</button>" +
-        "<button type='button' class='btn-dark' style='margin-bottom:12px;' onclick='downloadUpdatedHtml()'>Скачать готовый index.html для GitHub</button>" +
+        "<button id='gh-pub-btn' type='button' class='btn-green' style='margin-bottom:8px;' onclick='publishToGithub()'>Опубликовать для всех (GitHub)</button>" +
         "<div style='font-size:12px;font-weight:700;margin-bottom:6px;'>Текущие товары (" + PRODUCTS.length + ")</div>" + curList;
     }
 
