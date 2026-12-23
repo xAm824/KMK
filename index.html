@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<html lang="ru" style="--tg-viewport-height: 100vh; --tg-viewport-stable-height: 100vh;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>KMK Store — Одежда и гаджеты</title>
-  <meta name="keywords" content="KMK Store, одежда, худи, куртки, кроссовки, опт, розница, Авито доставка" />
-  <meta name="yandex-verification" content="97a47fee1bb00421" /> 
-  <meta name="google-site-verification" content="hjzz13lYvT7HZc1kMXSM3sQHO-AhndOkmCV5ZZTu6_0" />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="keywords" content="KMK Store, одежда, худи, куртки, кроссовки, опт, розница, Авито доставка">
+  <meta name="yandex-verification" content="97a47fee1bb00421"> 
+  <meta name="google-site-verification" content="hjzz13lYvT7HZc1kMXSM3sQHO-AhndOkmCV5ZZTu6_0">
+  <link rel="icon" type="image/png" href="logo.png">
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -184,7 +183,7 @@
   <div class="wrap">
     <div class="header">
       <div class="brand">
-        <div class="logo" id="brand-logo"><img src="logo.png" alt="KMK" onerror="this.parentNode.innerText='KMK'" /></div>
+        <div class="logo" id="brand-logo"><img src="logo.png" alt="KMK" onerror="this.parentNode.innerText='KMK'"></div>
         <div>
           <div class="brand-name">KMK Store</div>
           <div class="brand-sub">Одежда и гаджеты · Доставка по всей России</div>
@@ -193,13 +192,13 @@
       <button type="button" class="avito-pill" onclick="openModal('avito-modal')"><span>★</span> 4.7 · 13 отзывов</button>
     </div>
 
-    <div id="search-box" class="search-box">
-      <input id="search-input" class="search-input" type="search" placeholder="Поиск футболки, бомбера, штанов..." oninput="onSearchInput()" />
+    <div id="search-box" class="search-box" style="display: block;">
+      <input id="search-input" class="search-input" type="search" placeholder="Поиск футболки, бомбера, штанов..." oninput="onSearchInput()">
       <button id="clear-btn" type="button" class="search-clear hidden" onclick="clearSearch()">✕</button>
     </div>
 
-    <div id="cats-bar" class="cats"></div>
-    <div id="toolbar" class="toolbar">
+    <div id="cats-bar" class="cats" style="display: flex;"><button type="button" class="cat active" onclick="selectCat('Все')">Все</button><button type="button" class="cat" onclick="selectCat('Футболки')">Футболки</button><button type="button" class="cat" onclick="selectCat('Куртки')">Куртки</button><button type="button" class="cat" onclick="selectCat('Штаны')">Штаны</button><button type="button" class="cat" onclick="selectCat('Худи и свитшоты')">Худи и свитшоты</button><button type="button" class="cat" onclick="selectCat('Обувь')">Обувь</button><button type="button" class="cat" onclick="selectCat('Техника')">Техника</button></div>
+    <div id="toolbar" class="toolbar" style="display: flex;">
       <select id="sort-select" class="sort-sel" onchange="renderCatalog()">
         <option value="default">По популярности</option>
         <option value="price_asc">Сначала дешевле</option>
@@ -209,8 +208,8 @@
       <button type="button" id="stock-toggle" class="stock-pill" onclick="toggleOnlyStock()">Только в наличии</button>
     </div>
 
-    <div id="hit-box"></div>
-    <div id="catalog" class="catalog"></div>
+    <div id="hit-box"><div class="hit" onclick="openProduct(1)"><div class="hit-img"><img src="0o.jpg" alt="Футболка Louis Vuitton"><span class="disc-badge" style="top:8px;">-22%</span></div><div class="hit-info"><div><span class="hit-badge">Авито Доставка</span><div class="hit-title">Футболка Louis Vuitton</div><div class="price-row"><span class="hit-price">2&nbsp;490 ₽</span><span class="old-price">3&nbsp;190 ₽</span></div></div><button type="button" class="btn-green">Смотреть</button></div></div></div>
+    <div id="catalog" class="catalog"><div class="card featured" onclick="openProduct(1)"><div class="card-media"><img src="0o.jpg" alt="Футболка Louis Vuitton"><span class="st">В наличии</span><span class="disc-badge">-22%</span><span class="avito-chip">Авито Доставка</span><button type="button" class="fav-btn" onclick="toggleFav(1, event)">♡</button></div><div class="price-row"><span class="price">2&nbsp;490 ₽</span><span class="old-price">3&nbsp;190 ₽</span></div><div class="title">Футболка Louis Vuitton</div><div class="sizes-line">Размеры: S, M, L</div></div><div class="card" onclick="openProduct(2)"><div class="card-media"><img src="0q.jpg" alt="Бомбер Alpha Industries"><span class="st">В наличии</span><span class="disc-badge">-20%</span><span class="avito-chip">Авито Доставка</span><button type="button" class="fav-btn" onclick="toggleFav(2, event)">♡</button></div><div class="price-row"><span class="price">5&nbsp;990 ₽</span><span class="old-price">7&nbsp;490 ₽</span></div><div class="title">Бомбер Alpha Industries</div><div class="sizes-line">Размеры: XL</div></div><div class="card" onclick="openProduct(3)"><div class="card-media"><img src="0w.jpg" alt="Штаны Chrome Hearts белые"><span class="st opt">Только опт</span><span class="disc-badge">-22%</span><span class="avito-chip">Авито / Опт</span><button type="button" class="fav-btn" onclick="toggleFav(3, event)">♡</button></div><div class="price-row"><span class="price">1&nbsp;800 ₽</span><span class="old-price">2&nbsp;300 ₽</span><span style="font-size:10px;font-weight:600;color:#6B7280;">опт за шт</span></div><div class="title">Штаны Chrome Hearts белые</div><div class="swatches" onclick="event.stopPropagation()"><button type="button" class="swatch active" style="background:#E5E7EB;" title="Текущий цвет"></button><button type="button" class="swatch" style="background:#111827;" title="Другой цвет" onclick="openProduct(4)"></button></div><div class="sizes-line">Размеры: S, M, L, XL, XXL</div></div><div class="card" onclick="openProduct(4)"><div class="card-media"><img src="0e.jpg" alt="Штаны Chrome Hearts чёрные"><span class="st opt">Только опт</span><span class="disc-badge">-22%</span><span class="avito-chip">Авито / Опт</span><button type="button" class="fav-btn" onclick="toggleFav(4, event)">♡</button></div><div class="price-row"><span class="price">1&nbsp;800 ₽</span><span class="old-price">2&nbsp;300 ₽</span><span style="font-size:10px;font-weight:600;color:#6B7280;">опт за шт</span></div><div class="title">Штаны Chrome Hearts чёрные</div><div class="swatches" onclick="event.stopPropagation()"><button type="button" class="swatch active" style="background:#111827;" title="Текущий цвет"></button><button type="button" class="swatch" style="background:#E5E7EB;" title="Другой цвет" onclick="openProduct(3)"></button></div><div class="sizes-line">Размеры: S, M, L, XL, XXL</div></div></div>
     <div id="info-box" class="info-card" style="display:none;">
       <div style="font-size:12px;font-weight:700;color:#10B981;">★ 4.7 на Авито · Скидка 5% от 2 товаров</div>
       <h2 style="margin:6px 0 8px;font-size:18px;">Доставка и оплата</h2>
@@ -227,14 +226,14 @@
     <button type="button" class="tab-btn" onclick="selectTab('info', this)">Инфо</button>
   </div>
 
-  <div id="product-modal" class="modal-overlay" onclick="closeModal('product-modal')">
+  <div id="product-modal" class="modal-overlay" onclick="closeModal('product-modal')" style="display: none;">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <button type="button" class="modal-close" onclick="closeModal('product-modal')">✕</button>
       <div id="sheet-content"></div>
     </div>
   </div>
 
-  <div id="avito-modal" class="modal-overlay center" onclick="closeModal('avito-modal')">
+  <div id="avito-modal" class="modal-overlay center" onclick="closeModal('avito-modal')" style="display: none;">
     <div class="modal-box" onclick="event.stopPropagation()">
       <button type="button" class="modal-close" onclick="closeModal('avito-modal')">✕</button>
       <div style="font-size:12px;font-weight:700;color:#10B981;">★ 4.7 на Авито · 13 отзывов</div>
@@ -245,10 +244,10 @@
     </div>
   </div>
 
-  <div id="admin-modal" class="modal-overlay" onclick="closeModal('admin-modal')">
+  <div id="admin-modal" class="modal-overlay" onclick="closeModal('admin-modal')" style="display: none;">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <button type="button" class="modal-close" onclick="closeModal('admin-modal')">✕</button>
-      <div id="admin-body"></div>
+      <div id="admin-body"><h2 style="margin:4px 0 4px;font-size:18px;">Панель управления KMK</h2><div class="adm-tabs"><button type="button" class="adm-tab" onclick="setAdminTab('stats')">Переходы</button><button type="button" class="adm-tab" onclick="setAdminTab('sales')">Учёт продаж</button><button type="button" class="adm-tab active" onclick="setAdminTab('items')">Товары</button></div><input id="ap-title" class="adm-field" placeholder="Название товара"><select id="ap-cat" class="adm-field"><option value="Футболки">Футболки</option><option value="Куртки">Куртки</option><option value="Штаны">Штаны</option><option value="Худи и свитшоты">Худи и свитшоты</option><option value="Обувь">Обувь</option><option value="Техника">Техника</option></select><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input id="ap-price" class="adm-field" type="number" placeholder="Цена сейчас (₽)"><input id="ap-old" class="adm-field" type="number" placeholder="Старая цена (₽)"></div><input id="ap-sizes" class="adm-field" placeholder="Размеры (например: S, M, L)"><input id="ap-stock" class="adm-field" placeholder="Подпись остатка (например: Осталось 2 шт.)"><input id="ap-imgs" class="adm-field" placeholder="Имена фото на GitHub (например: 0a.jpg, 1a.jpg)"><label class="btn-soft" style="display:block;text-align:center;margin-bottom:6px;cursor:pointer;">Выбрать фото с телефона (сжать автоматически)<input type="file" accept="image/*" multiple="" style="display:none;" onchange="handlePhotos(this)"></label><div id="adm-photo-st" style="font-size:11px;color:#10B981;margin-bottom:8px;">Готово фото: 1 шт. (сжаты)</div><textarea id="ap-desc" class="adm-field" rows="2" placeholder="Описание товара (без смайликов)"></textarea><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input id="ap-rname" class="adm-field" placeholder="Имя в отзыве"><input id="ap-rtext" class="adm-field" placeholder="Текст отзыва"></div><div style="display:flex;gap:14px;font-size:12px;margin-bottom:10px;"><label><input id="ap-instock" type="checkbox" checked=""> В наличии</label><label><input id="ap-feat" type="checkbox"> Выделить карточку</label></div><button type="button" class="btn-green" style="margin-bottom:8px;" onclick="addProductFromAdmin()">Добавить товар на витрину</button><button id="gh-pub-btn" type="button" class="btn-green" style="margin-bottom:8px;" onclick="publishToGithub()" disabled="">Публикуем на сайт...</button><div style="font-size:12px;font-weight:700;margin-bottom:6px;">Текущие товары (4)</div><div class="sale-row" style="display:flex;justify-content:space-between;align-items:center;"><span><b>Футболка Louis Vuitton</b> · 2490 ₽</span><button type="button" style="color:#EF4444;font-weight:700;" onclick="delProduct(1)">Удалить</button></div><div class="sale-row" style="display:flex;justify-content:space-between;align-items:center;"><span><b>Бомбер Alpha Industries</b> · 5990 ₽</span><button type="button" style="color:#EF4444;font-weight:700;" onclick="delProduct(2)">Удалить</button></div><div class="sale-row" style="display:flex;justify-content:space-between;align-items:center;"><span><b>Штаны Chrome Hearts белые</b> · 1800 ₽</span><button type="button" style="color:#EF4444;font-weight:700;" onclick="delProduct(3)">Удалить</button></div><div class="sale-row" style="display:flex;justify-content:space-between;align-items:center;"><span><b>Штаны Chrome Hearts чёрные</b> · 1800 ₽</span><button type="button" style="color:#EF4444;font-weight:700;" onclick="delProduct(4)">Удалить</button></div></div>
     </div>
   </div>
 
@@ -261,111 +260,232 @@
     const CATS = ["Все", "Футболки", "Куртки", "Штаны", "Худи и свитшоты", "Обувь", "Техника"];
 
     const DEFAULT_PRODUCTS = [
+  {
+    "id": 1,
+    "title": "Футболка Louis Vuitton",
+    "cat": "Футболки",
+    "price": 2490,
+    "oldPrice": 3190,
+    "priceNote": "",
+    "stockNote": "Осталось 3 шт.",
+    "inStock": true,
+    "dealTag": "Авито Доставка",
+    "hit": true,
+    "featured": true,
+    "colorHex": "#FFFFFF",
+    "pairId": null,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "m": {
+      "S": [
+        "68 см",
+        "53 см",
+        "22 см"
+      ],
+      "M": [
+        "71 см",
+        "56 см",
+        "23 см"
+      ],
+      "L": [
+        "74 см",
+        "59 см",
+        "24 см"
+      ]
+    },
+    "imgs": [
+      "0o.jpg",
+      "1o.jpg",
+      "2o.jpg"
+    ],
+    "desc": "Плотный мягкий хлопок, ровный крой и аккуратная фирменная графика. Комфортно садится по фигуре и подходит для повседневных образов.",
+    "reviews": [
       {
-        id: 1,
-        title: "Футболка Louis Vuitton",
-        cat: "Футболки",
-        price: 2490,
-        oldPrice: 3190,
-        priceNote: "",
-        stockNote: "Осталось 3 шт.",
-        inStock: true,
-        dealTag: "Авито Доставка",
-        hit: true,
-        featured: true,
-        colorHex: "#FFFFFF",
-        pairId: null,
-        sizes: ["S", "M", "L"],
-        m: { S: ["68 см", "53 см", "22 см"], M: ["71 см", "56 см", "23 см"], L: ["74 см", "59 см", "24 см"] },
-        imgs: ["0o.jpg", "1o.jpg", "2o.jpg"],
-        desc: "Плотный мягкий хлопок, ровный крой и аккуратная фирменная графика. Комфортно садится по фигуре и подходит для повседневных образов.",
-        reviews: [
-          { name: "Илья", text: "ткань плотная не просвечивает после стирки принт на месте" },
-          { name: "Даниил К.", text: "брал м на рост 178 села свободно как надо" }
-        ]
+        "name": "Илья",
+        "text": "ткань плотная не просвечивает после стирки принт на месте"
       },
       {
-        id: 2,
-        title: "Бомбер Alpha Industries",
-        cat: "Куртки",
-        price: 5990,
-        oldPrice: 7490,
-        priceNote: "",
-        stockNote: "Последний размер XL",
-        inStock: true,
-        dealTag: "Авито Доставка",
-        hit: false,
-        featured: false,
-        colorHex: "#1E293B",
-        pairId: null,
-        sizes: ["XL"],
-        m: { XL: ["70 см", "65 см", "67 см"] },
-        imgs: ["0q.jpg", "1q.jpg"],
-        desc: "Классический милитари-бомбер в глубоком тёмно-синем цвете. Удобная посадка, плотный верх и узнаваемый силуэт на каждый день.",
-        reviews: [
-          { name: "Сергей", text: "цвет вживую темный красивый молния ходит мягко нитки не торчат" },
-          { name: "Артём", text: "xl на плечи 52 сел отлично под худи место еще есть" }
-        ]
-      },
-      {
-        id: 3,
-        title: "Штаны Chrome Hearts белые",
-        cat: "Штаны",
-        price: 1800,
-        oldPrice: 2300,
-        priceNote: "опт за шт",
-        stockNote: "Партиями по РФ и СНГ",
-        inStock: false,
-        dealTag: "Авито / Опт",
-        hit: false,
-        featured: false,
-        colorHex: "#E5E7EB",
-        pairId: 4,
-        sizes: ["S", "M", "L", "XL", "XXL"],
-        m: {
-          S: ["100 см", "38 см", "22 см"],
-          M: ["103 см", "40 см", "23 см"],
-          L: ["106 см", "42 см", "24 см"],
-          XL: ["109 см", "44 см", "25 см"],
-          XXL: ["112 см", "46 см", "26 см"]
-        },
-        imgs: ["0w.jpg", "1w.jpg", "2w.jpg", "3w.jpg", "4w.jpg"],
-        desc: "Плотный трикотаж, аккуратная вышивка логотипа, полный комплект бирок и ярлыков. Поставка только оптом по цене 1 800 руб. за штуку, доставка по всей России и СНГ.",
-        reviews: [
-          { name: "Никита", text: "трикотаж тяжелый вышивка ровная все бирки на месте" },
-          { name: "Руслан", text: "размеры соответствуют забрали партию без брака" }
-        ]
-      },
-      {
-        id: 4,
-        title: "Штаны Chrome Hearts чёрные",
-        cat: "Штаны",
-        price: 1800,
-        oldPrice: 2300,
-        priceNote: "опт за шт",
-        stockNote: "Партиями по РФ и СНГ",
-        inStock: false,
-        dealTag: "Авито / Опт",
-        hit: false,
-        featured: false,
-        colorHex: "#111827",
-        pairId: 3,
-        sizes: ["S", "M", "L", "XL", "XXL"],
-        m: {
-          S: ["100 см", "38 см", "22 см"],
-          M: ["103 см", "40 см", "23 см"],
-          L: ["106 см", "42 см", "24 см"],
-          XL: ["109 см", "44 см", "25 см"],
-          XXL: ["112 см", "46 см", "26 см"]
-        },
-        imgs: ["0e.jpg", "1e.jpg", "2e.jpg"],
-        desc: "Плотный трикотаж, аккуратная вышивка логотипа, полный комплект бирок и ярлыков. Поставка только оптом по цене 1 800 руб. за штуку, доставка по всей России и СНГ.",
-        reviews: [
-          { name: "Егор", text: "черный насыщенный после стирки не выцвел вышивка аккуратная" },
-          { name: "Денис", text: "приехали быстро все размеры совпали" }
-        ]
+        "name": "Даниил К.",
+        "text": "брал м на рост 178 села свободно как надо"
       }
-    ];
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Бомбер Alpha Industries",
+    "cat": "Куртки",
+    "price": 5990,
+    "oldPrice": 7490,
+    "priceNote": "",
+    "stockNote": "Последний размер XL",
+    "inStock": true,
+    "dealTag": "Авито Доставка",
+    "hit": false,
+    "featured": false,
+    "colorHex": "#1E293B",
+    "pairId": null,
+    "sizes": [
+      "XL"
+    ],
+    "m": {
+      "XL": [
+        "70 см",
+        "65 см",
+        "67 см"
+      ]
+    },
+    "imgs": [
+      "0q.jpg",
+      "1q.jpg"
+    ],
+    "desc": "Классический милитари-бомбер в глубоком тёмно-синем цвете. Удобная посадка, плотный верх и узнаваемый силуэт на каждый день.",
+    "reviews": [
+      {
+        "name": "Сергей",
+        "text": "цвет вживую темный красивый молния ходит мягко нитки не торчат"
+      },
+      {
+        "name": "Артём",
+        "text": "xl на плечи 52 сел отлично под худи место еще есть"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Штаны Chrome Hearts белые",
+    "cat": "Штаны",
+    "price": 1800,
+    "oldPrice": 2300,
+    "priceNote": "опт за шт",
+    "stockNote": "Партиями по РФ и СНГ",
+    "inStock": false,
+    "dealTag": "Авито / Опт",
+    "hit": false,
+    "featured": false,
+    "colorHex": "#E5E7EB",
+    "pairId": 4,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "m": {
+      "S": [
+        "100 см",
+        "38 см",
+        "22 см"
+      ],
+      "M": [
+        "103 см",
+        "40 см",
+        "23 см"
+      ],
+      "L": [
+        "106 см",
+        "42 см",
+        "24 см"
+      ],
+      "XL": [
+        "109 см",
+        "44 см",
+        "25 см"
+      ],
+      "XXL": [
+        "112 см",
+        "46 см",
+        "26 см"
+      ]
+    },
+    "imgs": [
+      "0w.jpg",
+      "1w.jpg",
+      "2w.jpg",
+      "3w.jpg",
+      "4w.jpg"
+    ],
+    "desc": "Плотный трикотаж, аккуратная вышивка логотипа, полный комплект бирок и ярлыков. Поставка только оптом по цене 1 800 руб. за штуку, доставка по всей России и СНГ.",
+    "reviews": [
+      {
+        "name": "Никита",
+        "text": "трикотаж тяжелый вышивка ровная все бирки на месте"
+      },
+      {
+        "name": "Руслан",
+        "text": "размеры соответствуют забрали партию без брака"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Штаны Chrome Hearts чёрные",
+    "cat": "Штаны",
+    "price": 1800,
+    "oldPrice": 2300,
+    "priceNote": "опт за шт",
+    "stockNote": "Партиями по РФ и СНГ",
+    "inStock": false,
+    "dealTag": "Авито / Опт",
+    "hit": false,
+    "featured": false,
+    "colorHex": "#111827",
+    "pairId": 3,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "m": {
+      "S": [
+        "100 см",
+        "38 см",
+        "22 см"
+      ],
+      "M": [
+        "103 см",
+        "40 см",
+        "23 см"
+      ],
+      "L": [
+        "106 см",
+        "42 см",
+        "24 см"
+      ],
+      "XL": [
+        "109 см",
+        "44 см",
+        "25 см"
+      ],
+      "XXL": [
+        "112 см",
+        "46 см",
+        "26 см"
+      ]
+    },
+    "imgs": [
+      "0e.jpg",
+      "1e.jpg",
+      "2e.jpg"
+    ],
+    "desc": "Плотный трикотаж, аккуратная вышивка логотипа, полный комплект бирок и ярлыков. Поставка только оптом по цене 1 800 руб. за штуку, доставка по всей России и СНГ.",
+    "reviews": [
+      {
+        "name": "Егор",
+        "text": "черный насыщенный после стирки не выцвел вышивка аккуратная"
+      },
+      {
+        "name": "Денис",
+        "text": "приехали быстро все размеры совпали"
+      }
+    ]
+  }
+];
 
     const PRODUCTS_KEY = "kmk_products_v1";
     const SALES_KEY = "kmk_sales_v1";
@@ -985,6 +1105,7 @@
     <h1>KMK Store — магазин одежды и гаджетов</h1>
     <p>Каталог KMK Store: футболки Louis Vuitton, бомберы Alpha Industries, штаны Chrome Hearts оптом и в розницу. Быстрая доставка по всей России и СНГ через Авито Доставку.</p>
   </div>
-</body>
-</html>
 
+
+
+</body></html>
